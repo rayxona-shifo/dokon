@@ -11,7 +11,7 @@ from pathlib import Path
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.filters import Command, CommandStart
-from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup, WebAppInfo
+from aiogram.types import BotCommand, KeyboardButton, Message, ReplyKeyboardMarkup, WebAppInfo
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
 from dotenv import load_dotenv
@@ -67,7 +67,8 @@ async def start(message: Message):
     )
 
 
-@dp.message(Command("id"))
+# "/шв" — kirill klaviaturada terilgan "/id"
+@dp.message(Command("id", "шв", "ид"))
 async def my_id(message: Message):
     text = f"Sizning Telegram ID: <code>{message.from_user.id}</code>"
     if message.chat.type != "private":
@@ -185,6 +186,12 @@ async def main():
         raise SystemExit("BOT_TOKEN va WEBAPP_URL sozlanmagan (.env yoki server sozlamalari)")
     logging.basicConfig(level=logging.INFO)
     bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
+    # "/" tugmasini bosganda chiqadigan buyruqlar menyusi
+    await bot.set_my_commands([
+        BotCommand(command="start", description="Do'konni ochish"),
+        BotCommand(command="id", description="Telegram ID va guruh ID ni bilish"),
+        BotCommand(command="orders", description="Oxirgi buyurtmalar (admin)"),
+    ])
     # Render o'zi RENDER_EXTERNAL_URL ni beradi; boshqa serverda WEBHOOK_BASE_URL ni qo'lda yozish mumkin.
     base_url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_BASE_URL")
     if base_url:
