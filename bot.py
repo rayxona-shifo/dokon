@@ -1,16 +1,19 @@
 """Savdo uchun Telegram bot + Mini App (aiogram 3)."""
 import asyncio
+import hashlib
 import html
 import json
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.filters import Command, CommandStart
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup, WebAppInfo
+from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
+from aiohttp import web
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -22,6 +25,8 @@ BASE = Path(__file__).parent
 # Narxlar botda ham shu fayldan olinadi: mijoz narxni o'zgartirib yubora olmaydi.
 PRODUCTS = {p["id"]: p for p in json.loads((BASE / "webapp" / "products.json").read_text("utf-8"))}
 ORDERS_FILE = BASE / "orders.jsonl"
+TASHKENT = timezone(timedelta(hours=5))
+WEBHOOK_PATH = "/telegram"
 
 dp = Dispatcher()
 
@@ -38,11 +43,17 @@ def shop_keyboard() -> ReplyKeyboardMarkup:
     )
 
 
-def next_order_id() -> int:
-    if not ORDERS_FILE.exists():
-        return 1
-    with ORDERS_FILE.open(encoding="utf-8") as f:
-        return sum(1 for _ in f) + 1
+def now_tashkent() -> datetime:
+    return datetime.now(TASHKENT)
+
+
+def new_order_id(now: datetime) -> str:
+    # Vaqtga asoslangan raqam: server qayta ishga tushsa ham takrorlanmaydi (masalan 2112-143005).
+    return now.strftime("%d%m-%H%M%S")
+
+
+def is_admin(message: Message) -> bool:
+    return bool(ADMIN_ID) and ADMIN_ID in (message.from_user.id, message.chat.id)
 
 
 @dp.message(CommandStart())
@@ -99,11 +110,12 @@ async def on_order(message: Message, bot: Bot):
         await message.answer("❌ Savat bo'sh yoki noto'g'ri.", reply_markup=shop_keyboard())
         return
 
-    order_id = next_order_id()
+    now = now_tashkent()
+    order_id = new_order_id(now)
     customer = {k: str(data.get(k, ""))[:300] for k in ("name", "phone", "address", "comment", "payment")}
     record = {
         "order_id": order_id,
-        "date": datetime.now().isoformat(timespec="seconds"),
+        "date": now.isoformat(timespec="seconds"),
         "user_id": message.from_user.id,
         "username": message.from_user.username,
         "items": items,
@@ -134,10 +146,11 @@ async def on_order(message: Message, bot: Bot):
 
 @dp.message(Command("orders"))
 async def last_orders(message: Message):
-    if message.from_user.id != ADMIN_ID:
+    if not is_admin(message):
         return
     if not ORDERS_FILE.exists():
-        await message.answer("Hali buyurtma yo'q.")
+        await message.answer("Server oxirgi marta ishga tushgandan beri buyurtma yo'q. "
+                             "Barcha buyurtmalar shu chatga xabar bo'lib kelgan.")
         return
     rows = ORDERS_FILE.read_text("utf-8").strip().splitlines()[-10:]
     text = "\n".join(
@@ -147,12 +160,38 @@ async def last_orders(message: Message):
     await message.answer(f"<b>Oxirgi buyurtmalar:</b>\n{text}")
 
 
+async def health(request: web.Request) -> web.Response:
+    return web.Response(text="Rayxona shifo bot ishlayapti")
+
+
+async def run_webhook(bot: Bot, base_url: str):
+    """Serverda (Render) ishlash: Telegram xabarlarni shu manzilga yuboradi va uxlab qolgan serverni uyg'otadi."""
+    secret = hashlib.sha256(BOT_TOKEN.encode()).hexdigest()[:32]
+    app = web.Application()
+    app.router.add_get("/", health)
+    SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=secret).register(app, path=WEBHOOK_PATH)
+    setup_application(app, dp, bot=bot)
+    await bot.set_webhook(base_url.rstrip("/") + WEBHOOK_PATH, secret_token=secret,
+                          allowed_updates=dp.resolve_used_update_types())
+    runner = web.AppRunner(app)
+    await runner.setup()
+    await web.TCPSite(runner, "0.0.0.0", int(os.getenv("PORT", "10000"))).start()
+    logging.info("Webhook rejimi: %s%s", base_url, WEBHOOK_PATH)
+    await asyncio.Event().wait()
+
+
 async def main():
     if not BOT_TOKEN or not WEBAPP_URL:
-        raise SystemExit(".env faylida BOT_TOKEN va WEBAPP_URL ni yozing")
+        raise SystemExit("BOT_TOKEN va WEBAPP_URL sozlanmagan (.env yoki server sozlamalari)")
     logging.basicConfig(level=logging.INFO)
     bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
-    await dp.start_polling(bot)
+    # Render o'zi RENDER_EXTERNAL_URL ni beradi; boshqa serverda WEBHOOK_BASE_URL ni qo'lda yozish mumkin.
+    base_url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_BASE_URL")
+    if base_url:
+        await run_webhook(bot, base_url)
+    else:
+        await bot.delete_webhook()  # kompyuterda oddiy (polling) rejimda ishlash
+        await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
