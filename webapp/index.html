@@ -330,7 +330,44 @@ function validate() {
   return ok;
 }
 
+// Buyurtma bot serveriga to'g'ridan-to'g'ri yuboriladi: do'kon qaysi tugmadan ochilganidan qat'i nazar ishlaydi.
+const ORDER_API = "https://rayxona-shifo-bot.onrender.com/order";
+let sending = false;
+
+async function sendOrder(order) {
+  sending = true;
+  tg.MainButton.showProgress && tg.MainButton.showProgress();
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 90000); // bepul server uyg'onishi ~1 daqiqa olishi mumkin
+    const res = await fetch(ORDER_API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ initData: tg.initData, order }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("success");
+      tg.showAlert(`✅ Buyurtma #${data.order_id} qabul qilindi!\nTez orada operator siz bilan bog‘lanadi.`, () => tg.close());
+      return;
+    }
+    throw new Error(data.error || "server");
+  } catch (e) {
+    // Zaxira: do'kon pastdagi klaviatura tugmasidan ochilgan bo'lsa, Telegram orqali yuboriladi.
+    try { tg.sendData(JSON.stringify(order)); return; } catch (_) {}
+    tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("error");
+    tg.showAlert("❌ Buyurtma yuborilmadi. Qaytadan urinib ko‘ring yoki @xasanv77 ga yozing.");
+  } finally {
+    sending = false;
+    tg.MainButton.hideProgress && tg.MainButton.hideProgress();
+  }
+}
+
 function submitOrder() {
+  if (sending) return;
   if (!validate()) {
     tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("error");
     const msg = "Iltimos, ism, telefon va manzilni to‘g‘ri to‘ldiring";
@@ -345,7 +382,7 @@ function submitOrder() {
     comment: $("comment").value.trim(),
     payment: document.querySelector('input[name="pay"]:checked').value
   };
-  if (inTelegram) tg.sendData(JSON.stringify(order)); // bot qabul qiladi, mini app yopiladi
+  if (inTelegram) sendOrder(order);
   else alert("Telegram'dan tashqarida (test). Botga yuboriladigan ma'lumot:\n\n" + JSON.stringify(order, null, 2));
 }
 
