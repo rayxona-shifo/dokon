@@ -12,6 +12,7 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.filters import Command, CommandStart
 from aiogram.types import BotCommand, KeyboardButton, Message, ReplyKeyboardMarkup, WebAppInfo
+from aiogram.utils.web_app import safe_parse_webapp_init_data
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
 from dotenv import load_dotenv
@@ -78,14 +79,23 @@ async def my_id(message: Message):
 
 @dp.message(F.web_app_data)
 async def on_order(message: Message, bot: Bot):
+    """Zaxira yo'l: do'kon pastdagi klaviatura tugmasidan ochilib, sendData bilan yuborilganda."""
     try:
         data = json.loads(message.web_app_data.data)
     except json.JSONDecodeError:
         await message.answer("❌ Buyurtma ma'lumotini o'qib bo'lmadi. Qaytadan urinib ko'ring.")
         return
+    u = message.from_user
+    if not await process_order(bot, data, u.id, u.username, u.full_name):
+        await message.answer("❌ Savat bo'sh yoki noto'g'ri.", reply_markup=shop_keyboard())
 
+
+async def process_order(bot: Bot, data: dict, user_id: int, username: str | None, full_name: str) -> str | None:
+    """Buyurtmani tekshiradi, saqlaydi, mijozga va adminlarga yuboradi. Buyurtma raqamini qaytaradi."""
     lines, total, items, has_no_price = [], 0, [], False
-    for item in data.get("items", []):
+    for item in data.get("items") or []:
+        if not isinstance(item, dict):
+            continue
         product = PRODUCTS.get(item.get("id"))
         try:
             qty = int(item.get("qty", 0))
@@ -108,8 +118,7 @@ async def on_order(message: Message, bot: Bot):
                      f"× {qty} = {sum_text}")
 
     if not items:
-        await message.answer("❌ Savat bo'sh yoki noto'g'ri.", reply_markup=shop_keyboard())
-        return
+        return None
 
     now = now_tashkent()
     order_id = new_order_id(now)
@@ -117,8 +126,8 @@ async def on_order(message: Message, bot: Bot):
     record = {
         "order_id": order_id,
         "date": now.isoformat(timespec="seconds"),
-        "user_id": message.from_user.id,
-        "username": message.from_user.username,
+        "user_id": user_id,
+        "username": username,
         "items": items,
         "total": total,
         **customer,
@@ -134,15 +143,22 @@ async def on_order(message: Message, bot: Bot):
         + (f"\n💬 {e['comment']}" if e["comment"] else "")
     )
 
-    await message.answer(
-        f"✅ <b>Buyurtma #{order_id} qabul qilindi!</b>\n\n{body}\n\nTez orada operator siz bilan bog'lanadi.",
-        reply_markup=shop_keyboard(),
-    )
-
     if ADMIN_ID:
-        u = message.from_user
-        who = f"@{u.username}" if u.username else f'<a href="tg://user?id={u.id}">{html.escape(u.full_name)}</a>'
-        await bot.send_message(ADMIN_ID, f"🆕 <b>Yangi buyurtma #{order_id}</b> — {who}\n\n{body}")
+        who = f"@{username}" if username else f'<a href="tg://user?id={user_id}">{html.escape(full_name)}</a>'
+        try:
+            await bot.send_message(ADMIN_ID, f"🆕 <b>Yangi buyurtma #{order_id}</b> — {who}\n\n{body}")
+        except Exception:
+            logging.exception("Buyurtmani admin chatiga (%s) yuborib bo'lmadi", ADMIN_ID)
+
+    try:
+        await bot.send_message(
+            user_id,
+            f"✅ <b>Buyurtma #{order_id} qabul qilindi!</b>\n\n{body}\n\nTez orada operator siz bilan bog'lanadi.",
+            reply_markup=shop_keyboard(),
+        )
+    except Exception:
+        logging.exception("Mijozga (%s) tasdiq yuborib bo'lmadi", user_id)
+    return order_id
 
 
 @dp.message(Command("orders"))
@@ -165,11 +181,47 @@ async def health(request: web.Request) -> web.Response:
     return web.Response(text="Rayxona shifo bot ishlayapti")
 
 
+CORS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"}
+
+
+async def order_options(request: web.Request) -> web.Response:
+    return web.Response(headers=CORS)
+
+
+async def order_http(request: web.Request) -> web.Response:
+    """Mini app buyurtmani shu yerga yuboradi: do'kon qaysi tugmadan ochilganidan qat'i nazar ishlaydi.
+    Telegram imzosi (initData) tekshiriladi, shuning uchun soxta buyurtma yuborib bo'lmaydi."""
+    def reply(status: int, **payload) -> web.Response:
+        return web.json_response(payload, status=status, headers=CORS)
+
+    try:
+        payload = json.loads(await request.text())
+        init = safe_parse_webapp_init_data(BOT_TOKEN, payload["initData"])
+        order = payload["order"]
+    except (ValueError, KeyError, TypeError):
+        return reply(403, ok=False, error="Telegram ma'lumoti tasdiqlanmadi")
+    if not init.user or not isinstance(order, dict):
+        return reply(400, ok=False, error="Noto'g'ri so'rov")
+    if datetime.now(timezone.utc).timestamp() - init.auth_date.timestamp() > 86400:
+        return reply(403, ok=False, error="Do'konni qaytadan oching")
+
+    u = init.user
+    full_name = " ".join(filter(None, [u.first_name, u.last_name]))
+    order_id = await process_order(request.app["bot"], order, u.id, u.username, full_name)
+    if not order_id:
+        return reply(400, ok=False, error="Savat bo'sh yoki noto'g'ri")
+    return reply(200, ok=True, order_id=order_id)
+
+
 async def run_webhook(bot: Bot, base_url: str):
     """Serverda (Render) ishlash: Telegram xabarlarni shu manzilga yuboradi va uxlab qolgan serverni uyg'otadi."""
     secret = hashlib.sha256(BOT_TOKEN.encode()).hexdigest()[:32]
     app = web.Application()
+    app["bot"] = bot
     app.router.add_get("/", health)
+    app.router.add_post("/order", order_http)
+    app.router.add_route("OPTIONS", "/order", order_options)
     SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=secret).register(app, path=WEBHOOK_PATH)
     setup_application(app, dp, bot=bot)
     await bot.set_webhook(base_url.rstrip("/") + WEBHOOK_PATH, secret_token=secret,
