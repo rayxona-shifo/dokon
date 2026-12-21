@@ -11,7 +11,8 @@ from pathlib import Path
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.filters import Command, CommandStart
-from aiogram.types import BotCommand, KeyboardButton, Message, ReplyKeyboardMarkup, WebAppInfo
+from aiogram.types import (BotCommand, KeyboardButton, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
+                           WebAppInfo)
 from aiogram.utils.web_app import safe_parse_webapp_init_data
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
@@ -21,6 +22,10 @@ load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 WEBAPP_URL = os.getenv("WEBAPP_URL")          # HTTPS manzil, masalan https://username.github.io/shop/
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))    # buyurtmalar keladigan chat (sizning Telegram ID)
+
+if WEBAPP_URL:
+    # Har yangi versiyada manzil o'zgaradi, shunda Telegram do'konning eski nusxasini ochmaydi.
+    WEBAPP_URL += ("&" if "?" in WEBAPP_URL else "?") + "v=" + (os.getenv("RENDER_GIT_COMMIT", "")[:7] or "dev")
 
 BASE = Path(__file__).parent
 # Narxlar botda ham shu fayldan olinadi: mijoz narxni o'zgartirib yubora olmaydi.
@@ -244,6 +249,9 @@ async def main():
         BotCommand(command="id", description="Telegram ID va guruh ID ni bilish"),
         BotCommand(command="orders", description="Oxirgi buyurtmalar (admin)"),
     ])
+    # Yozish joyi yonidagi "Do'kon" tugmasi ham doim yangi versiyani ochadi.
+    await bot.set_chat_menu_button(
+        menu_button=MenuButtonWebApp(text="🛒 Do'kon", web_app=WebAppInfo(url=WEBAPP_URL)))
     # Render o'zi RENDER_EXTERNAL_URL ni beradi; boshqa serverda WEBHOOK_BASE_URL ni qo'lda yozish mumkin.
     base_url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_BASE_URL")
     if base_url:
