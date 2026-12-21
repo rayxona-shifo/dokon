@@ -64,6 +64,7 @@ def is_admin(message: Message) -> bool:
 
 @dp.message(CommandStart())
 async def start(message: Message):
+    logging.info("/start: user=%s chat=%s", message.from_user.id, message.chat.id)
     await message.answer(
         f"Assalomu alaykum, {html.escape(message.from_user.first_name)}! 👋\n\n"
         "🌿 <b>Rayxona shifo</b> do'koniga xush kelibsiz: tabiiy choy-yig'malar, ma'junlar va malhamlar.\n\n"
@@ -91,6 +92,7 @@ async def on_order(message: Message, bot: Bot):
         await message.answer("❌ Buyurtma ma'lumotini o'qib bo'lmadi. Qaytadan urinib ko'ring.")
         return
     u = message.from_user
+    logging.info("Buyurtma Telegram orqali (sendData) keldi: user=%s", u.id)
     if not await process_order(bot, data, u.id, u.username, u.full_name):
         await message.answer("❌ Savat bo'sh yoki noto'g'ri.", reply_markup=shop_keyboard())
 
@@ -182,6 +184,12 @@ async def last_orders(message: Message):
     await message.answer(f"<b>Oxirgi buyurtmalar:</b>\n{text}")
 
 
+@dp.message()
+async def other_message(message: Message):
+    # Boshqa xabarlar: javob bermaymiz, faqat logga turini yozamiz.
+    logging.info("Boshqa xabar: tur=%s chat=%s", message.content_type, message.chat.type)
+
+
 async def health(request: web.Request) -> web.Response:
     return web.Response(text="Rayxona shifo bot ishlayapti")
 
@@ -192,6 +200,14 @@ CORS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POS
 
 async def order_options(request: web.Request) -> web.Response:
     return web.Response(headers=CORS)
+
+
+async def ping(request: web.Request) -> web.Response:
+    """Do'kon ochilganda va tugma bosilganda yuboradigan belgi: qayerda to'xtab qolishini loglardan ko'rish uchun.
+    Shu bilan birga uxlab qolgan bepul serverni oldindan uyg'otadi."""
+    q = {k: v[:40] for k, v in request.query.items()}
+    logging.info("Do'kon belgisi: %s", q)
+    return web.Response(text="ok", headers=CORS)
 
 
 async def order_http(request: web.Request) -> web.Response:
@@ -226,6 +242,7 @@ async def run_webhook(bot: Bot, base_url: str):
     app["bot"] = bot
     app.router.add_get("/", health)
     app.router.add_post("/order", order_http)
+    app.router.add_get("/ping", ping)
     app.router.add_route("OPTIONS", "/order", order_options)
     SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=secret).register(app, path=WEBHOOK_PATH)
     setup_application(app, dp, bot=bot)
