@@ -161,7 +161,7 @@
 const tg = window.Telegram.WebApp;
 // initData pastdagi klaviatura tugmasidan ochilganda bo'sh bo'lishi mumkin, shuning uchun platformaga qaraymiz.
 const inTelegram = !!tg.initData || (!!tg.platform && tg.platform !== "unknown");
-const VERSION = "v4";
+const VERSION = "v5";
 tg.ready();
 tg.expand();
 try { tg.setHeaderColor("#2e7d32"); } catch (e) {}
@@ -331,7 +331,7 @@ function showView(v) {
   view = v;
   $("catalog").style.display = v === "catalog" ? "block" : "none";
   $("checkout").style.display = v === "checkout" ? "block" : "none";
-  if (v === "checkout") tg.BackButton.show(); else tg.BackButton.hide();
+  if (v === "checkout") { tg.BackButton.show(); inTelegram && ping("checkout"); } else tg.BackButton.hide();
   window.scrollTo(0, 0);
   render();
 }
@@ -350,6 +350,12 @@ function validate() {
 
 // Buyurtma bot serveriga to'g'ridan-to'g'ri yuboriladi: do'kon qaysi tugmadan ochilganidan qat'i nazar ishlaydi.
 const ORDER_API = "https://rayxona-shifo-bot.onrender.com/order";
+// Serverga belgi: qaysi qadamgacha yetilganini loglardan ko'rish uchun (shaxsiy ma'lumot yuborilmaydi).
+function ping(step) {
+  const q = new URLSearchParams({ step, v: VERSION, p: tg.platform || "", tv: tg.version || "",
+                                  init: tg.initData ? 1 : 0 });
+  fetch(ORDER_API.replace("/order", "/ping?") + q).catch(() => {});
+}
 
 function showMsg(text, cb) {
   try { if (tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) { tg.showAlert(text, cb); return; } } catch (e) {}
@@ -390,8 +396,10 @@ async function sendOrder(order) {
 
 function submitOrder() {
   if (sending) return;
+  ping("submit");
   if (!validate()) {
     tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("error");
+    ping("invalid");
     showMsg("Iltimos, ism, telefon va manzilni to‘g‘ri to‘ldiring");
     return;
   }
@@ -435,6 +443,7 @@ $("search").addEventListener("input", e => { query = e.target.value; renderGrid(
 tg.MainButton.hide();
 tg.BackButton.onClick(onBack);
 document.querySelector("footer .note").insertAdjacentHTML("beforeend", ` · ${VERSION}`);
+if (inTelegram) ping("open");
 $("fallbackBtn").addEventListener("click", onMainButton);
 
 fetch("products.json?v=" + Date.now())
