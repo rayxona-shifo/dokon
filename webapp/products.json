@@ -1,0 +1,163 @@
+[
+  {
+    "id": 1, "name": "Buyrak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/buyrak.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Qirqbo‘g‘im, Zubturum, Qichitqi o‘t, Pol-pola, Yalpiz, Na’matak, Moychechak, Sporish, Ukrop urug‘i, Makkajo‘xori popugi, Qizilmiya ildizi.",
+    "features": ["Buyrak kasalliklarining barchasida foydali bo‘lib, buzilgan faoliyatni tiklaydi", "Shamollashlarni bartaraf qiladi, og‘riqni qoldiradi", "Tosh va tuzlarni asta-sekin eritadi", "Mo‘tadil siydik haydovchi hisoblanadi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+  },
+  {
+    "id": 2, "name": "Buyrak tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/buyrak-tosh.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Ro‘yan, Zubturum, Qirqbo‘g‘im, Qichitqi o‘t, Pol-pola, Yalpiz, Na’matak, Moychechak, Sporish, Ukrop urug‘i, Makkajo‘xori popugi, Qizilmiya ildizi.",
+    "features": ["Buyrak kasalliklarining barchasida foydali bo‘lib, buzilgan faoliyatni tiklaydi", "Shamollashlarni bartaraf qiladi, og‘riqni qoldiradi", "Tosh va tuzlarni asta-sekin eritadi", "Mo‘tadil siydik haydovchi hisoblanadi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+  },
+  {
+    "id": 3, "name": "Jigar davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/jigar.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Rastoropsha, Bo‘znoch, Na’matak, Qoqio‘t, Tirnoqgul, Sporish, Qichitqi o‘t, Achchiq shuvoq, Yalpiz, Moychechak, Dalachoy, Makkajo‘xori popugi, Kurkuma, Dastarbosh, Ro‘yan.",
+    "features": ["Gepatitning barcha turlarida jigar faoliyatini yaxshilab, to‘qimalarini qayta tiklaydi", "O‘t yo‘llarini tozalab, safroni haydaydi", "Jigar sirrozining dastlabki bosqichlarida jigar hujayralarini qayta tiklaydi", "Ovqat hazmini yaxshilaydi, qabziyatni davolaydi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+  },
+  {
+    "id": 4, "name": "Allergiya davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌼", "image": "img/allergiya.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Chereda, Arslonquyruq, Moychechak, Tirnoqgul, Yalpiz, Dafna bargi.",
+    "features": ["Allergiyaning barcha turlarida foydali", "Tinchlantiruvchi, og‘riq qoldiruvchi", "Siydik va safro haydovchi", "Yallig‘lanishga qarshi", "Uyqu va asabni yaxshilaydi"],
+    "usage": "1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda ertalab nahorga va kech yotish oldidan ichiladi. Teridagi allergik o‘zgarishlarda shu damlama bilan terini har 2 soatda ho‘llab turiladi."
+  },
+  {
+    "id": 5, "name": "Kamqonlik davosi choyi", "category": "Choy-yig‘malar", "emoji": "🩸", "image": "img/kamqonlik.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Dalachoy, Qizilmiya ildizi, Bo‘yimodaron, Chereda, Achchiq shuvoq, Na’matak, Qichitqi o‘t, Qora andiz ildizi, Yalpiz.",
+    "features": ["Kelib chiqishi har xil bo‘lgan kamqonlik holatlarining barchasiga yaxshi davo bo‘ladi", "Immunitetni oshiradi", "Oshqozon-ichak tizimi, jigar, taloq va o‘t yo‘llarini tozalaydi", "Asabni tinchlantiradi, quvvatni ko‘paytiradi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqat bilan birga ichiladi."
+  },
+  {
+    "id": 6, "name": "Diabet davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/diabet.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Do‘lana guli bargi, Dafna bargi, Qora andiz, Sporish, Qichitqi o‘t, Kurkuma, Dolchin, Topinambur, Qizilmiya.",
+    "features": ["Qondagi qand miqdorini me’yorga keltiradi", "Oshqozon osti bezi faoliyatini qayta tiklaydi", "Diabet kasalligi alomatlarini bartaraf qiladi", "Qo‘shimcha tabiiy insulin manbai hisoblanadi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynagan suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+  },
+  {
+    "id": 7, "name": "Gipertoniya davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/gipertoniya.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Tog‘ yalpiz, Yalpiz, Do‘lana guli bargi, Ukrop urug‘i, Tirnoqgul, Na’matak, Bo‘yimodaron, Limono‘t, Qashqarbeda, Arslonquyruq, Kiyiko‘t, Sporish.",
+    "features": ["Qon bosimini me’yorga keltiradi", "Qonni suyultiradi", "Uyquni yaxshilaydi, asabni tinchlantiradi", "Yurakni baquvvat qiladi", "Ishtahani ochadi, immunitetni ko‘taradi"],
+    "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
+  },
+  {
+    "id": 8, "name": "Yurak davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "❤️", "image": "img/yurak.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Arslonquyruq, Jambil, Moychechak, Yalpiz, Do‘lana guli bargi, Do‘lana ekstrakti, Qizilmiya ildizi, Qirqbo‘g‘im, Tirnoqgul, Qichitqi o‘t, Valeriana, Melissa (limono‘t), Kardamon (xil).",
+    "features": ["Barcha turdagi yurak kasalliklarida yaxshi samara beradi", "Yurakdagi og‘riq va sanchiqlarni qoldiradi", "Yurak o‘ynashi, tez urishi va quvvatsizligini davolaydi"],
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda ertalab nahorga va kech yotish oldidan asta-sekin ichiladi."
+  },
+  {
+    "id": 9, "name": "Oshqozon-ichak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/oshqozon-ichak.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Moychechak, Dalachoy, Tirnoqgul, Yalpiz, Chereda, Bo‘yimodaron, Anis, Qizilmiya ildizi, Bo‘znoch, Qora andiz ildizi.",
+    "features": ["Oshqozon, o‘n ikki barmoqli ichak, ingichka ichak va butun ovqat hazm qilish tizimidagi shamollashni bartaraf qiladi", "Og‘riqlarni to‘xtatadi", "Tizim faoliyatini yaxshilaydi"],
+    "usage": "1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+  },
+  {
+    "id": 10, "name": "Ozdiruvchi yig‘ma choyi", "category": "Choy-yig‘malar", "emoji": "🍵", "image": "img/ozdiruvchi.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Mavrak, Tog‘ rayhon, Arpabodiyon, Ukrop urug‘i, Sano, Moychechak, Yalpiz, Bo‘yimodaron, Qizilmiya ildizi, Itjumurt po‘stlog‘i.",
+    "features": ["Moddalar almashinuvini yaxshilaydi", "Ichni tozalaydi, yurgizadi", "Shamollashlarni bartaraf qiladi", "Ishtahani mo‘tadillashtiradi", "Ortiqcha yog‘ni eritib, sog‘lom ozishga sabab bo‘ladi. Bir oyda o‘rtacha 2,5–3 kg ga ozish mumkin"],
+    "usage": "Kuniga 3 mahal ovqatdan yarim soat avval 1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
+  },
+  {
+    "id": 17, "name": "Tinchlantiruvchi choy", "category": "Choy-yig‘malar", "emoji": "🌙", "image": "img/tinchlantiruvchi.jpg",
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
+    "composition": "Tog‘ yalpiz, Do‘lana, Zig‘ir urug‘i, Ukrop urug‘i, Tirnoqgul, Na’matak, Bo‘yimodaron, Limono‘t, Qashqarbeda, Arslonquyruq, Kiyiko‘t, Sporish.",
+    "features": ["Asabni tinchlantiradi, uyquni yaxshilaydi", "Qon bosimini me’yorga keltiradi", "Qonni suyultiradi", "Yurakni baquvvat qiladi", "Ishtahani ochadi, immunitetni ko‘taradi"],
+    "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
+  },
+  {
+    "id": 18, "name": "Jigar va o‘t-tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/jigar-ot-tosh.jpg",
+    "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
+  },
+  {
+    "id": 19, "name": "Qabziyat davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/qabziyat.jpg",
+    "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
+  },
+  {
+    "id": 20, "name": "O‘pka-bronx davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫁", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "composition": "Kiyiko‘t, Tog‘ rayhon, Qizilmiya, Mavrak, Tog‘ yalpiz, Moychechak, Arpabodiyon, Tol po‘stlog‘i, Dalachoy, Qora andiz, Eman po‘stlog‘i, Tirnoqgul.",
+    "features": ["Quruq va nam yo‘talni bartaraf qiladi", "Balg‘amni yaxshi ko‘chiradi", "O‘pka to‘qimalari va bronxlar faoliyatini yaxshilaydi", "Qonni suyultiradi, ichki shamollashlarni davolaydi", "Kerakli vitamin va mikroelementlar bilan boyitadi"],
+    "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda 1 choy qoshiq asal qo‘shib ichiladi."
+  },
+  {
+    "id": 21, "name": "Topinambur kukuni", "category": "Giyohlar", "emoji": "🌻", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "O‘simlikning yosh yaproqlaridan tayyorlangan kukun.",
+    "features": ["Qandli diabetda, ayniqsa 1-tur diabetda foydali", "Tabiiy insulin manbai", "Ovqat hazmini yaxshilaydi", "Qondagi glyukoza miqdorini mo‘tadillashtiradi"],
+    "usage": "Damlama yoki ziravor sifatida kuniga 3 mahal ovqat bilan birga ishlatiladi.",
+    "warning": "Insulin yoki qand tushiruvchi dorilarni o‘zboshimchalik bilan to‘xtatmang — shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 22, "name": "Qichitqi o‘t (krapiva) kukuni", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Ko‘p yillik dorivor o‘simlik; xalq tabobatida tozalovchi, qon ko‘paytiruvchi va yallig‘lanishga qarshi vosita sifatida ishlatiladi.",
+    "composition": "Vitaminlar: A, C, K, B1, B2, B5. Minerallar: temir, kalsiy, magniy, kaliy, fosfor, kremniy. Xlorofill, flavonoidlar, taninlar.",
+    "features": ["Qonni tozalaydi va ko‘paytiradi, kamqonlikda foydali", "Organizmni tozalaydi, toksinlarni chiqarishga yordam beradi", "Yallig‘lanishga qarshi: revmatizm, artrit, siydik yo‘llari yallig‘lanishida", "Immunitetni kuchaytiradi", "Ayollar salomatligi: hayz siklini tartibga soladi, og‘riqlarni kamaytiradi"],
+    "usage": "1 choy qoshiq kukunni choynakka solib, 200 gramm qaynagan suv quyib, 20 daqiqa damlab, kuniga 2–3 mahal ichiladi."
+  },
+  {
+    "id": 23, "name": "Sikanjubin", "category": "Ichimliklar", "emoji": "🍯", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Sirka va asaldan tayyorlangan ichimlik. Ibn Sinoning “Sikanjubin haqida risola” asariga asoslangan.",
+    "composition": "Sirka, asal.",
+    "features": ["Haroratni tushiradi, balg‘amni chiqaradi", "Jigar va taloqdagi tiqilmalarni ochadi", "Qonni suyultiradi, qon aylanishini yaxshilaydi", "Ishtahani ochadi, ovqat hazm qilishni yaxshilaydi", "O‘pkadagi quyuq xiltlarni parchalaydi, yo‘tal va astmada foydali", "G‘arg‘ara qilinganda tomoq og‘rig‘i va og‘iz hidiga foyda qiladi"],
+    "warning": "Oshqozon yarasi bo‘lganlar ehtiyot bo‘lishi kerak."
+  },
+  {
+    "id": 11, "name": "Temirtikan", "category": "Giyohlar", "emoji": "🌾", "image": "",
+    "variants": [{"name": "Kukun", "price": 40000}],
+    "composition": "Temirtikan (Якорцы стелющиеся) giyohi kukuni — O‘zbekistonning tog‘oldi yaylovlarida o‘sadi.",
+    "features": ["Erkaklardagi jinsiy ojizlik va jinsiy zaiflikda", "Bepushtlikka sabab bo‘luvchi urug‘ kamligi va harakatsizligida", "Ayollardagi jinsiy mayl yo‘qolishida", "Buyrak va siydik qopidagi toshlarni maydalaydi", "Urug‘ miqdorini ko‘paytiradi, potensiyani mustahkamlaydi", "Siydik haydaydi, qiynalib siyishni davolaydi"],
+    "usage": "1 choy qoshiq giyoh kukunini choynakka solib, 200 gramm qaynoq suv quyib, yarim soat dam yedirib, suzib olib, iliq holda asta-sekin ichiladi. Har kuni 3 mahal ovqatdan yarim soat avval. Muolaja kursi 12 hafta."
+  },
+  {
+    "id": 12, "name": "“Quvvatur-rijal” ma’juni", "category": "Ma’junlar", "emoji": "🍯", "image": "img/quvvatur-rijal.jpg",
+    "variants": [{"name": "1 dona", "price": 120000}],
+    "composition": "Tabiiy asal, Oltin tomir, Temirtikan, Qistul hindiy, Zanjabil, Sunbula, Zarchava, Dolchin, Arpabodiyon, Do‘lana, Bodom, Yong‘oq, Kunjut urug‘i, Oshqovoq urug‘i, Qovun urug‘i, Sabzi urug‘i, Turp urug‘i, Sholg‘om urug‘i.",
+    "features": ["Siydik chiqarish va tanosil a’zolarida qon aylanishini yaxshilaydi", "Mizojini isitadi va jinsiy quvvatini oshiradi", "Urug‘ni ko‘paytiradi va quyuqlashtiradi, tez bo‘shalishining oldini oladi", "Ayollarda jinsiy mayl sustligini davolab, xohishni kuchaytiradi; klimaks asoratlarini kamaytiradi", "Oshqozon-ichak tizimidagi parazitlardan xalos qiladi, qabziyatni davolaydi", "Qondagi qand miqdorini me’yorga keltiradi", "Nafas yo‘llarini tozalaydi, yurakni baquvvat qiladi, immunitetni oshiradi"],
+    "usage": "Kattalar: ertalab nahorga va kech yotish oldidan bir osh qoshiqdan. 10 yoshgacha bolalar: kuniga 3 mahal ovqatdan oldin bir choy qoshiqdan yeb, ustidan bir piyola iliq dog‘ suv ichiladi. Muolaja kursi 1–3 oy. Quyosh nuridan himoyalangan, salqin joyda saqlang.",
+    "warning": "Biologik faol qo‘shimcha (BAD), dori vositasi emas."
+  },
+  {
+    "id": 13, "name": "Tozalovchi ma’jun", "category": "Ma’junlar", "emoji": "🍯", "image": "",
+    "variants": [{"name": "1 dona", "price": 50000}],
+    "composition": "Qora halila, Sariq halila, Arpabodiyon, Uzun murch, Asal.",
+    "features": ["Oshqozon va ichaklarni tozalaydi, ichaklar faoliyatini yaxshilaydi", "Jigardagi buzilgan xiltlarni haydab tozalaydi", "Hazmsizlik, gaz, qabziyat, qo‘lanj, o‘t dimlanishi va shishlarni ketkazadi", "Quvvatni oshiradi, teri rangini tiniqlashtiradi", "Ko‘rish qobiliyatiga foyda qiladi, endokrin tizimi faoliyatini me’yorlashtiradi", "Varikoz va gemorroy kasalliklarida foydali", "Ishtaha bo‘g‘uvchi va ozdiruvchi, qon suyultiruvchi; qon aylanishi va moddalar almashinuvini tezlashtiradi"],
+    "usage": "Kattalar: 1 choy qoshiqdan kuniga 3 mahal och qoringa, ovqatdan 30–40 daqiqa avval og‘izga solib, suv bilan ichib yutiladi. Bolalarga: 0,5 choy qoshiqdan. Davomiyligi 40 kun.",
+    "warning": "Homiladorlikning ilk davrida va 2 yoshgacha bo‘lgan bolalarga mumkin emas!"
+  },
+  {
+    "id": 14, "name": "Trifasal", "category": "Ma’junlar", "emoji": "🍯", "image": "",
+    "variants": [{"name": "1 dona", "price": 70000}],
+    "composition": "Amla (omila), Haritaki (halila), Bibhitaki (balila) kukunlari va asal. Ayurveda dorivorlari ichida eng mashhuri.",
+    "features": ["Antioksidant, yallig‘lanishga qarshi", "Immunitetni tartibga soladi, jigarni himoya qiladi", "Harorat tushiruvchi, og‘riq qoldiruvchi, antibakterial", "Qondagi qandni pasaytiradi", "To‘qimalar tiklanishini kuchaytiradi, asab tizimini himoya qiladi", "Oshqozon-ichak xastaliklari, qabziyat, disbakterioz (antibiotiklardan keyin) holatlarida", "Dermatit, allergiya, yo‘tal, mavsumiy shamollash, stress va surunkali charchoqda"],
+    "usage": "Dastlabki 2–3 kun: kuniga 2 mahal, tushlik va kechki ovqatdan yarim soat avval yarim choy qoshiqni bir piyola iliq choyda eritib ichiladi. So‘ng: har kuni 3 mahal ovqatdan yarim soat avval 1 choy qoshiqni bir stakan iliq suv yoki choyga qo‘shib ichiladi."
+  },
+  {
+    "id": 15, "name": "Qizdiruvchi malham", "category": "Malhamlar", "emoji": "🔥", "image": "",
+    "variants": [{"name": "1 dona", "price": 50000}],
+    "composition": "Qo‘y yog‘i, Qalampir, Murch, Qalampirmunchoq, Zanjabil, Sarimsoq.",
+    "features": ["Barcha turdagi suyak-bo‘g‘im kasalliklarida og‘riq qoldiradi", "Shishlarni qaytaradi", "Shamollashga qarshi xususiyatga ega"],
+    "usage": "Tizza, bel, suyaklar og‘riganda og‘riqli joyga surtib, ustidan sellofan qoplab, yumshoq mato bilan bog‘lanadi (7–10 kun). Oyoq muzlashi, terlashi, yorilishida: 1 choy qoshiq malhamni issiq suvga solib, 15 daqiqa oyoq vannasi qilinadi, so‘ng jun paypoq kiyib yotiladi. Shamollash, isitmada: 1 choy qoshiq malhamni bir stakan iliq suvga aralashtirib, ichib yotiladi.",
+    "warning": "Avrat joylarga va ko‘zga tekkizilmaydi! Surtib bo‘lgach, qo‘lni sovunlab yuving!"
+  },
+  {
+    "id": 16, "name": "Prostatit davosi malhami", "category": "Malhamlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": 40000}],
+    "composition": "Qo‘chqor dumbasi, Sarimsoq.",
+    "features": ["Prostata bezi va siydik yo‘llaridagi shamollashni davolaydi"],
+    "usage": "Har kuni kech yotish oldidan malhamni orqa yo‘ldan boshlab, ikki oyoq orasi, moyaklar, zakar va kindikka qadar yaxshilab surtib, yumshoq mato qo‘yib, ichki kiyimni kiyib yotiladi."
+  }
+]
