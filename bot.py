@@ -30,6 +30,8 @@ if WEBAPP_URL:
 BASE = Path(__file__).parent
 # Narxlar botda ham shu fayldan olinadi: mijoz narxni o'zgartirib yubora olmaydi.
 PRODUCTS = {p["id"]: p for p in json.loads((BASE / "webapp" / "products.json").read_text("utf-8"))}
+# Ruscha tarjimalar: do'kon ham, bot ham shu fayldan oladi.
+RU = json.loads((BASE / "webapp" / "products.ru.json").read_text("utf-8"))
 ORDERS_FILE = BASE / "orders.jsonl"
 TASHKENT = timezone(timedelta(hours=5))
 WEBHOOK_PATH = "/telegram"
@@ -37,15 +39,63 @@ WEBHOOK_PATH = "/telegram"
 dp = Dispatcher()
 
 
-def fmt(n: int) -> str:
-    return f"{n:,}".replace(",", " ") + " so'm"
+TEXT = {
+    "uz": {
+        "currency": "so'm", "no_price": "narxi kelishiladi", "total": "Jami",
+        "plus_no_price": " + narxi kelishiladigan mahsulotlar", "open": "🛒 Do'konni ochish",
+        "accepted": "✅ <b>Buyurtma #{id} qabul qilindi!</b>\n\n{body}\n\nTez orada operator siz bilan bog'lanadi.",
+        "bad_data": "❌ Buyurtma ma'lumotini o'qib bo'lmadi. Qaytadan urinib ko'ring.",
+        "empty": "❌ Savat bo'sh yoki noto'g'ri.",
+    },
+    "ru": {
+        "currency": "сум", "no_price": "цена договорная", "total": "Итого",
+        "plus_no_price": " + товары с договорной ценой", "open": "🛒 Открыть магазин",
+        "accepted": "✅ <b>Заказ #{id} принят!</b>\n\n{body}\n\nОператор скоро свяжется с вами.",
+        "bad_data": "❌ Не удалось прочитать заказ. Попробуйте ещё раз.",
+        "empty": "❌ Корзина пуста или заказ неверный.",
+    },
+}
 
 
-def shop_keyboard() -> ReplyKeyboardMarkup:
+def order_lang(data: dict) -> str:
+    return "ru" if data.get("lang") == "ru" else "uz"
+
+
+def fmt(n: int, lang: str = "uz") -> str:
+    return f"{n:,}".replace(",", " ") + " " + TEXT[lang]["currency"]
+
+
+def shop_keyboard(lang: str = "uz") -> ReplyKeyboardMarkup:
     # sendData faqat oddiy (reply) klaviatura tugmasidan ochilgan mini appda ishlaydi.
+    url = WEBAPP_URL + ("&lang=ru" if lang == "ru" else "")
     return ReplyKeyboardMarkup(
-        keyboard=[[KeyboardButton(text="🛒 Do'konni ochish", web_app=WebAppInfo(url=WEBAPP_URL))]],
+        keyboard=[[KeyboardButton(text=TEXT[lang]["open"], web_app=WebAppInfo(url=url))]],
         resize_keyboard=True,
+    )
+
+
+def order_body(items: list[dict], total: int, customer: dict, lang: str) -> str:
+    """Buyurtma matni: guruhga doim o'zbekcha, mijozga o'zi tanlagan tilda."""
+    tx = TEXT[lang]
+
+    def term(s: str) -> str:
+        return RU["terms"].get(s, s) if lang == "ru" else s
+
+    lines = []
+    for i in items:
+        name = i["name"]
+        if lang == "ru":
+            name = RU["products"].get(str(i["id"]), {}).get("name", name)
+        price = tx["no_price"] if i["price"] is None else fmt(i["price"] * i["qty"], lang)
+        lines.append(f"{PRODUCTS[i['id']]['emoji']} {html.escape(name)} ({html.escape(term(i['variant']))}) "
+                     f"× {i['qty']} = {price}")
+    plus = tx["plus_no_price"] if any(i["price"] is None for i in items) else ""
+    e = {k: html.escape(v) for k, v in customer.items()}
+    return (
+        "\n".join(lines)
+        + f"\n\n<b>{tx['total']}: {fmt(total, lang)}{plus}</b>\n"
+        + f"👤 {e['name']}\n📞 {e['phone']}\n📍 {e['address']}\n💳 {html.escape(term(customer['payment']))}"
+        + (f"\n💬 {e['comment']}" if e["comment"] else "")
     )
 
 
@@ -69,7 +119,8 @@ async def start(message: Message):
         f"Assalomu alaykum, {html.escape(message.from_user.first_name)}! 👋\n\n"
         "🌿 <b>Rayxona shifo</b> do'koniga xush kelibsiz: tabiiy choy-yig'malar, ma'junlar va malhamlar.\n\n"
         "Pastdagi <b>🛒 Do'konni ochish</b> tugmasini bosing, mahsulotlarni tanlang va buyurtma bering.\n\n"
-        "📩 Savollar uchun: @xasanv77, @Abdulbosit11111",
+        "📩 Savollar uchun: @xasanv77, @Abdulbosit11111\n\n"
+        "🇷🇺 Магазин работает и на русском: откройте его и нажмите <b>Русский</b> вверху.",
         reply_markup=shop_keyboard(),
     )
 
@@ -89,17 +140,20 @@ async def on_order(message: Message, bot: Bot):
     try:
         data = json.loads(message.web_app_data.data)
     except json.JSONDecodeError:
-        await message.answer("❌ Buyurtma ma'lumotini o'qib bo'lmadi. Qaytadan urinib ko'ring.")
+        data = None
+    if not isinstance(data, dict):
+        await message.answer(TEXT["uz"]["bad_data"] + "\n" + TEXT["ru"]["bad_data"])
         return
     u = message.from_user
     logging.info("Buyurtma Telegram orqali (sendData) keldi: user=%s", u.id)
     if not await process_order(bot, data, u.id, u.username, u.full_name):
-        await message.answer("❌ Savat bo'sh yoki noto'g'ri.", reply_markup=shop_keyboard())
+        lang = order_lang(data)
+        await message.answer(TEXT[lang]["empty"], reply_markup=shop_keyboard(lang))
 
 
 async def process_order(bot: Bot, data: dict, user_id: int, username: str | None, full_name: str) -> str | None:
     """Buyurtmani tekshiradi, saqlaydi, mijozga va adminlarga yuboradi. Buyurtma raqamini qaytaradi."""
-    lines, total, items, has_no_price = [], 0, [], False
+    lang, total, items = order_lang(data), 0, []
     for item in data.get("items") or []:
         if not isinstance(item, dict):
             continue
@@ -113,16 +167,9 @@ async def process_order(bot: Bot, data: dict, user_id: int, username: str | None
             continue
         variant = product["variants"][vi]
         price = variant.get("price")  # None = narxi kelishiladi
-        if price is None:
-            has_no_price = True
-            sum_text = "narxi kelishiladi"
-        else:
-            total += price * qty
-            sum_text = fmt(price * qty)
+        total += (price or 0) * qty
         items.append({"id": product["id"], "name": product["name"], "variant": variant["name"],
                       "qty": qty, "price": price})
-        lines.append(f"{product['emoji']} {html.escape(product['name'])} ({html.escape(variant['name'])}) "
-                     f"× {qty} = {sum_text}")
 
     if not items:
         return None
@@ -137,31 +184,26 @@ async def process_order(bot: Bot, data: dict, user_id: int, username: str | None
         "username": username,
         "items": items,
         "total": total,
+        "lang": lang,
         **customer,
     }
     with ORDERS_FILE.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-    e = {k: html.escape(v) for k, v in customer.items()}
-    body = (
-        "\n".join(lines)
-        + f"\n\n<b>Jami: {fmt(total)}{' + narxi kelishiladigan mahsulotlar' if has_no_price else ''}</b>\n"
-        f"👤 {e['name']}\n📞 {e['phone']}\n📍 {e['address']}\n💳 {e['payment']}"
-        + (f"\n💬 {e['comment']}" if e["comment"] else "")
-    )
-
     if ADMIN_ID:
         who = f"@{username}" if username else f'<a href="tg://user?id={user_id}">{html.escape(full_name)}</a>'
+        body = order_body(items, total, customer, "uz")
+        note = "\n\n🗣 Mijoz do'konni rus tilida ishlatdi" if lang == "ru" else ""
         try:
-            await bot.send_message(ADMIN_ID, f"🆕 <b>Yangi buyurtma #{order_id}</b> — {who}\n\n{body}")
+            await bot.send_message(ADMIN_ID, f"🆕 <b>Yangi buyurtma #{order_id}</b> — {who}\n\n{body}{note}")
         except Exception:
             logging.exception("Buyurtmani admin chatiga (%s) yuborib bo'lmadi", ADMIN_ID)
 
     try:
         await bot.send_message(
             user_id,
-            f"✅ <b>Buyurtma #{order_id} qabul qilindi!</b>\n\n{body}\n\nTez orada operator siz bilan bog'lanadi.",
-            reply_markup=shop_keyboard(),
+            TEXT[lang]["accepted"].format(id=order_id, body=order_body(items, total, customer, lang)),
+            reply_markup=shop_keyboard(lang),
         )
     except Exception:
         logging.exception("Mijozga (%s) tasdiq yuborib bo'lmadi", user_id)
@@ -266,6 +308,11 @@ async def main():
         BotCommand(command="id", description="Telegram ID va guruh ID ni bilish"),
         BotCommand(command="orders", description="Oxirgi buyurtmalar (admin)"),
     ])
+    await bot.set_my_commands([
+        BotCommand(command="start", description="Открыть магазин"),
+        BotCommand(command="id", description="Узнать Telegram ID и ID группы"),
+        BotCommand(command="orders", description="Последние заказы (админ)"),
+    ], language_code="ru")
     # Yozish joyi yonidagi "Do'kon" tugmasi ham doim yangi versiyani ochadi.
     await bot.set_chat_menu_button(
         menu_button=MenuButtonWebApp(text="🛒 Do'kon", web_app=WebAppInfo(url=WEBAPP_URL)))
