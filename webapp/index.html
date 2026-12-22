@@ -21,6 +21,11 @@
   header { padding: 14px 16px 6px; }
   header h1 { margin: 0; font-size: 21px; }
   header p { margin: 2px 0 0; color: var(--hint); font-size: 13px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .langs { display: flex; background: var(--bg2); border-radius: 10px; padding: 3px; }
+  .langs button { border: none; background: none; color: var(--text); font-size: 13px; padding: 6px 9px;
+                  border-radius: 8px; cursor: pointer; }
+  .langs button.active { background: var(--btn); color: var(--btn-text); font-weight: 600; }
   .search { margin: 8px 16px; }
   .search input { width: 100%; padding: 10px 12px; border: none; border-radius: 10px;
                   background: var(--bg2); color: var(--text); font-size: 15px; outline: none; }
@@ -47,7 +52,9 @@
   .vrow .add { border: none; border-radius: 9px; background: var(--btn); color: var(--btn-text); font-size: 20px;
                font-weight: 700; width: 34px; height: 34px; flex: none; cursor: pointer; }
   .vrow .qty button { width: 28px; height: 28px; font-size: 17px; }
-  .vrow .qty { gap: 4px; }
+  .vrow .qty { gap: 2px; flex: none; }
+  .vrow .qty span { font-size: 14.5px; min-width: 18px; }
+  .vrow > div:first-child { min-width: 0; }
   .more { margin-top: 8px; background: none; border: none; color: var(--hint); font-size: 12.5px; padding: 2px; cursor: pointer; }
   .btn { width: 100%; padding: 9px; border: none; border-radius: 10px; background: var(--btn);
          color: var(--btn-text); font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -117,38 +124,42 @@
 
 <div id="catalog">
   <header>
-    <h1>🌿 Rayxona shifo</h1>
+    <div class="top">
+      <h1>🌿 Rayxona shifo</h1>
+      <div class="langs"><button data-lang="uz">O‘zbekcha</button><button data-lang="ru">Русский</button></div>
+    </div>
     <p id="greeting">Tabiiy giyohlar, choy-yig‘malar, ma’jun va malhamlar</p>
   </header>
   <div class="search"><input id="search" type="search" placeholder="🔍 Qidirish: buyrak, jigar, yurak..."></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
   <footer>
-    📩 Savollar uchun: <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a><br>
-    📍 Kanalimiz: <a href="#" data-tg="Rayxona_shifo_namangan">@Rayxona_shifo_namangan</a>
-    <div class="note">Mahsulotlar biologik faol qo‘shimcha (BAD) bo‘lib, dori vositasi emas. Surunkali kasalliklarda, homiladorlikda va dori qabul qilayotgan bo‘lsangiz, shifokor bilan maslahatlashing.</div>
+    📩 <span data-i18n="questions">Savollar uchun:</span> <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a><br>
+    📍 <span data-i18n="channel">Kanalimiz:</span> <a href="#" data-tg="Rayxona_shifo_namangan">@Rayxona_shifo_namangan</a>
+    <div class="note"><span data-i18n="disclaimer">Mahsulotlar biologik faol qo‘shimcha (BAD) bo‘lib, dori vositasi emas. Surunkali kasalliklarda, homiladorlikda va dori qabul qilayotgan bo‘lsangiz, shifokor bilan maslahatlashing.</span></div>
   </footer>
 </div>
 
 <div id="checkout">
-  <div class="section-title">Savat</div>
+  <!-- Matnlar TEXT lug'atidan qo'yiladi (applyLang) -->
+  <div class="section-title" data-i18n="cart"></div>
   <div id="cartList"></div>
-  <div class="total"><span>Jami:</span><span id="totalSum">0 so‘m</span></div>
+  <div class="total"><span data-i18n="total"></span><span id="totalSum"></span></div>
 
-  <div class="section-title">Yetkazib berish</div>
-  <label class="l" for="name">Ismingiz *</label>
-  <input class="f" id="name" autocomplete="name" placeholder="Ism Familiya">
-  <label class="l" for="phone">Telefon *</label>
+  <div class="section-title" data-i18n="delivery"></div>
+  <label class="l" for="name" data-i18n="name"></label>
+  <input class="f" id="name" autocomplete="name" data-i18n-ph="namePh">
+  <label class="l" for="phone" data-i18n="phone"></label>
   <input class="f" id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
-  <label class="l" for="address">Manzil *</label>
-  <textarea class="f" id="address" rows="2" placeholder="Viloyat, shahar/tuman, ko‘cha, uy"></textarea>
-  <label class="l" for="comment">Izoh</label>
-  <textarea class="f" id="comment" rows="2" placeholder="Qo‘shimcha ma’lumot"></textarea>
+  <label class="l" for="address" data-i18n="address"></label>
+  <textarea class="f" id="address" rows="2" data-i18n-ph="addressPh"></textarea>
+  <label class="l" for="comment" data-i18n="comment"></label>
+  <textarea class="f" id="comment" rows="2" data-i18n-ph="commentPh"></textarea>
 
-  <div class="section-title">To‘lov usuli</div>
+  <div class="section-title" data-i18n="payment"></div>
   <div class="pay">
-    <label><input type="radio" name="pay" value="Naqd" checked>💵 Naqd</label>
-    <label><input type="radio" name="pay" value="Karta">💳 Karta</label>
+    <label><input type="radio" name="pay" value="Naqd" checked><span data-i18n="cash"></span></label>
+    <label><input type="radio" name="pay" value="Karta"><span data-i18n="card"></span></label>
   </div>
 </div>
 
@@ -161,21 +172,65 @@
 const tg = window.Telegram.WebApp;
 // initData pastdagi klaviatura tugmasidan ochilganda bo'sh bo'lishi mumkin, shuning uchun platformaga qaraymiz.
 const inTelegram = !!tg.initData || (!!tg.platform && tg.platform !== "unknown");
-const VERSION = "v5";
+const VERSION = "v6";
 tg.ready();
 tg.expand();
 try { tg.setHeaderColor("#2e7d32"); } catch (e) {}
 
 let products = [];
-let category = "Barchasi";
+let ru = { terms: {}, products: {} }; // products.ru.json: ruscha tarjimalar
+let category = "";  // bo'sh = barchasi (ichkarida doim o'zbekcha nom saqlanadi)
 let query = "";
 let view = "catalog";
 let sheet = null; // {p, vi, qty}
 const cart = {};  // "id:variantIndex" -> qty
 let sending = false;
 
-const fmt = n => n == null ? "Narxi kelishiladi" : n.toLocaleString("ru-RU").replace(/[, ]/g, " ") + " so‘m";
-const NO_PRICE = "Narxi kelishiladi";
+/* ---------- Til (uz / ru) ---------- */
+const TEXT = {
+  uz: {
+    subtitle: "Tabiiy giyohlar, choy-yig‘malar, ma’jun va malhamlar",
+    hello: n => `Assalomu alaykum, ${n}! Kerakli mahsulotni tanlang`,
+    searchPh: "🔍 Qidirish: buyrak, jigar, yurak...", questions: "Savollar uchun:", channel: "Kanalimiz:",
+    disclaimer: "Mahsulotlar biologik faol qo‘shimcha (BAD) bo‘lib, dori vositasi emas. Surunkali kasalliklarda, homiladorlikda va dori qabul qilayotgan bo‘lsangiz, shifokor bilan maslahatlashing.",
+    cart: "Savat", total: "Jami:", delivery: "Yetkazib berish", name: "Ismingiz *", namePh: "Ism Familiya", phone: "Telefon *",
+    address: "Manzil *", addressPh: "Viloyat, shahar/tuman, ko‘cha, uy", comment: "Izoh", commentPh: "Qo‘shimcha ma’lumot",
+    payment: "To‘lov usuli", cash: "💵 Naqd", card: "💳 Karta",
+    currency: "so‘m", noPrice: "Narxi kelishiladi", noPriceShort: "Kelishiladi", plusNoPrice: " + kelishiladi", price: "Narxi",
+    all: "Barchasi", addAria: "Savatga qo‘shish", more: "Batafsil", nothing: "Hech narsa topilmadi", qty: "Soni",
+    composition: "Tarkibi", features: "Xususiyati", usage: "Iste’mol qilish tartibi", contact: "Batafsil ma’lumot va narx uchun:",
+    add: "Savatga qo‘shish", order: "Buyurtma berish", sending: "Yuborilmoqda...",
+    accepted: id => `✅ Buyurtma #${id} qabul qilindi!\nTez orada operator siz bilan bog‘lanadi.`,
+    failed: why => `❌ Buyurtma yuborilmadi (${why}).\nQaytadan urinib ko‘ring yoki @xasanv77 ga yozing.`,
+    noAnswer: "server javob bermadi", invalid: "Iltimos, ism, telefon va manzilni to‘g‘ri to‘ldiring",
+    loadError: "Mahsulotlarni yuklab bo‘lmadi"
+  },
+  ru: {
+    subtitle: "Натуральные травы, травяные чаи, маджуны и мази",
+    hello: n => `Здравствуйте, ${n}! Выберите нужный товар`,
+    searchPh: "🔍 Поиск: почки, печень, сердце...", questions: "По вопросам:", channel: "Наш канал:",
+    disclaimer: "Продукция является биологически активной добавкой (БАД), а не лекарственным средством. При хронических заболеваниях, беременности или приёме лекарств проконсультируйтесь с врачом.",
+    cart: "Корзина", total: "Итого:", delivery: "Доставка", name: "Ваше имя *", namePh: "Имя и фамилия", phone: "Телефон *",
+    address: "Адрес *", addressPh: "Область, город/район, улица, дом", comment: "Комментарий", commentPh: "Дополнительная информация",
+    payment: "Способ оплаты", cash: "💵 Наличные", card: "💳 Карта",
+    currency: "сум", noPrice: "Цена договорная", noPriceShort: "Договорная", plusNoPrice: " + договорная", price: "Цена",
+    all: "Все", addAria: "Добавить в корзину", more: "Подробнее", nothing: "Ничего не найдено", qty: "Количество",
+    composition: "Состав", features: "Свойства", usage: "Способ применения", contact: "Подробности и цена:",
+    add: "В корзину", order: "Оформить заказ", sending: "Отправляем...",
+    accepted: id => `✅ Заказ #${id} принят!\nОператор скоро свяжется с вами.`,
+    failed: why => `❌ Заказ не отправлен (${why}).\nПопробуйте ещё раз или напишите @xasanv77.`,
+    noAnswer: "сервер не ответил", invalid: "Пожалуйста, правильно заполните имя, телефон и адрес",
+    loadError: "Не удалось загрузить товары"
+  }
+};
+function savedLang() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
+// Avval mijoz tanlagan til, keyin bot yuborgan havoladagi til, bo'lmasa o'zbekcha.
+let lang = [savedLang(), new URLSearchParams(location.search).get("lang")].find(l => l === "uz" || l === "ru") || "uz";
+const t = key => TEXT[lang][key];
+const term = s => (lang === "ru" && ru.terms[s]) || s;          // turkum va idish nomlari
+const loc = p => lang === "ru" ? { ...p, ...ru.products[p.id] } : p; // tarjimasi yo'q maydon o'zbekcha qoladi
+
+const fmt = n => n == null ? t("noPrice") : n.toLocaleString("ru-RU").replace(/[,\s]/g, " ") + " " + t("currency");
 const $ = id => document.getElementById(id);
 const byId = id => products.find(p => p.id == id);
 const haptic = () => tg.HapticFeedback && tg.HapticFeedback.impactOccurred("light");
@@ -185,17 +240,31 @@ const thumb = (p, cls) => p.image
   : `<div class="${cls} emoji">${p.emoji}</div>`;
 
 const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-if (user) {
-  $("greeting").textContent = `Assalomu alaykum, ${user.first_name}! Kerakli mahsulotni tanlang`;
-  $("name").value = [user.first_name, user.last_name].filter(Boolean).join(" ");
-}
+if (user) $("name").value = [user.first_name, user.last_name].filter(Boolean).join(" ");
 
-function lineInfo(key) { const [id, vi] = key.split(":"); const p = byId(id); return { p, v: p.variants[vi] }; }
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  $("search").placeholder = t("searchPh");
+  $("greeting").textContent = user ? t("hello")(user.first_name) : t("subtitle");
+}
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  haptic();
+  applyLang();
+  if (products.length) { renderChips(); render(); }
+}
+applyLang();
+
+function lineInfo(key) { const [id, vi] = key.split(":"); const p = byId(id); return { p: loc(p), v: p.variants[vi] }; }
 function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
 function cartTotal() { return Object.entries(cart).reduce((s, [k, q]) => s + (lineInfo(k).v.price || 0) * q, 0); }
 function cartHasNoPrice() { return Object.keys(cart).some(k => lineInfo(k).v.price == null); }
-function totalText() { return fmt(cartTotal()) + (cartHasNoPrice() ? " + kelishiladi" : ""); }
-const lineSum = (price, q) => price == null ? NO_PRICE : fmt(price * q);
+function totalText() { return fmt(cartTotal()) + (cartHasNoPrice() ? t("plusNoPrice") : ""); }
+const lineSum = (price, q) => fmt(price == null ? null : price * q);
 function productCount(id) { return Object.entries(cart).filter(([k]) => k.split(":")[0] == id).reduce((s, [, q]) => s + q, 0); }
 
 function setQty(key, qty) {
@@ -205,32 +274,31 @@ function setQty(key, qty) {
 }
 
 function renderChips() {
-  const cats = ["Barchasi", ...new Set(products.map(p => p.category))];
+  const cats = ["", ...new Set(products.map(p => p.category))];
   $("chips").innerHTML = cats.map(c =>
-    `<button class="chip ${c === category ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+    `<button class="chip ${c === category ? "active" : ""}" data-cat="${esc(c)}">${esc(c ? term(c) : t("all"))}</button>`).join("");
 }
 
-function priceLabel(p) {
-  const prices = p.variants.map(v => v.price).filter(x => x != null);
-  if (!prices.length) return NO_PRICE;
-  return fmt(Math.min(...prices)) + (p.variants.length > 1 ? " dan" : "");
+// Qidiruv ikkala tilda ishlaydi: "buyrak" ham, "почки" ham topadi.
+function searchText(p) {
+  const r = ru.products[p.id] || {};
+  return [p, r].flatMap(x => [x.name, x.composition, ...(x.features || [])]).join(" ").toLowerCase();
 }
 
 function renderGrid() {
   const q = query.toLowerCase();
   const list = products.filter(p =>
-    (category === "Barchasi" || p.category === category) &&
-    (!q || [p.name, p.composition, ...(p.features || [])].join(" ").toLowerCase().includes(q)));
-  $("grid").innerHTML = list.length ? list.map(p => {
+    (!category || p.category === category) && (!q || searchText(p).includes(q)));
+  $("grid").innerHTML = list.length ? list.map(loc).map(p => {
     const n = productCount(p.id);
     // Har bir idish (Kichik / Katta) alohida qator: bir bosishda savatga qo'shiladi, soni alohida hisoblanadi.
     const rows = p.variants.map((v, i) => {
       const key = `${p.id}:${i}`, q = cart[key] || 0;
-      const label = p.variants.length > 1 ? esc(v.name.replace(/ idish$/i, "")) : "Narxi";
+      const label = p.variants.length > 1 ? esc(term(v.name).replace(/ (idish|упаковка)$/i, "")) : t("price");
       const ctrl = q
         ? `<div class="qty"><button data-dec="${key}">−</button><span>${q}</span><button data-inc="${key}">+</button></div>`
-        : `<button class="add" data-add="${key}" aria-label="Savatga qo‘shish">+</button>`;
-      return `<div class="vrow"><div>${label}<b>${v.price == null ? "Kelishiladi" : fmt(v.price)}</b></div>${ctrl}</div>`;
+        : `<button class="add" data-add="${key}" aria-label="${t("addAria")}">+</button>`;
+      return `<div class="vrow"><div>${label}<b>${v.price == null ? t("noPriceShort") : fmt(v.price)}</b></div>${ctrl}</div>`;
     }).join("");
     return `<div class="card">
       <div data-open="${p.id}">${thumb(p, "thumb")}</div>
@@ -238,15 +306,15 @@ function renderGrid() {
       <div class="body">
         <div class="name" data-open="${p.id}">${esc(p.name)}</div>
         <div class="vrows">${rows}</div>
-        <button class="more" data-open="${p.id}">ℹ️ Batafsil</button>
+        <button class="more" data-open="${p.id}">ℹ️ ${t("more")}</button>
       </div>
     </div>`;
-  }).join("") : `<div class="empty" style="grid-column:1/-1">Hech narsa topilmadi</div>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">${t("nothing")}</div>`;
 }
 
 /* ---------- Mahsulot oynasi ---------- */
 function openSheet(id) {
-  const p = byId(id);
+  const p = loc(byId(id));
   sheet = { p, vi: 0, qty: 1 };
   renderSheet();
   $("overlay").style.display = "block";
@@ -269,18 +337,18 @@ function renderSheet() {
     <div class="content">
       <h2>${esc(p.name)}</h2>
       <div class="variants">${p.variants.map((v, i) => `
-        <div class="variant ${i === vi ? "active" : ""}" data-variant="${i}">${esc(v.name)}<b>${fmt(v.price)}</b></div>`).join("")}
+        <div class="variant ${i === vi ? "active" : ""}" data-variant="${i}">${esc(term(v.name))}<b>${fmt(v.price)}</b></div>`).join("")}
       </div>
-      <div class="sheet-qty"><span>Soni</span>
+      <div class="sheet-qty"><span>${t("qty")}</span>
         <div class="qty"><button data-sq="-1">−</button><span>${qty}</span><button data-sq="1">+</button></div>
       </div>
       ${p.about ? `<p>${esc(p.about)}</p>` : ""}
-      ${p.composition ? `<div class="h">🌿 Tarkibi</div><p>${esc(p.composition)}</p>` : ""}
-      ${p.features && p.features.length ? `<div class="h">🍀 Xususiyati</div><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-      ${p.usage ? `<div class="h">🔺 Iste’mol qilish tartibi</div><p>${esc(p.usage)}</p>` : ""}
+      ${p.composition ? `<div class="h">🌿 ${t("composition")}</div><p>${esc(p.composition)}</p>` : ""}
+      ${p.features && p.features.length ? `<div class="h">🍀 ${t("features")}</div><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${p.usage ? `<div class="h">🔺 ${t("usage")}</div><p>${esc(p.usage)}</p>` : ""}
       ${p.warning ? `<div class="warn">⚠️ ${esc(p.warning)}</div>` : ""}
       ${!p.composition || !p.usage || p.variants.some(v => v.price == null)
-        ? `<p class="note">ℹ️ Batafsil ma’lumot va narx uchun: <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a></p>` : ""}
+        ? `<p class="note">ℹ️ ${t("contact")} <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a></p>` : ""}
     </div>`;
 }
 function addFromSheet() {
@@ -297,7 +365,7 @@ function renderCart() {
     const { p, v } = lineInfo(k);
     const img = p.image ? `<img src="${p.image}" alt="">` : `<div class="em">${p.emoji}</div>`;
     return `<div class="cart-item">${img}
-      <div class="info"><b>${esc(p.name)}</b><small>${esc(v.name)} · ${v.price == null ? NO_PRICE : `${fmt(v.price)} × ${cart[k]} = ${fmt(v.price * cart[k])}`}</small></div>
+      <div class="info"><b>${esc(p.name)}</b><small>${esc(term(v.name))} · ${v.price == null ? t("noPrice") :`${fmt(v.price)} × ${cart[k]} = ${fmt(v.price * cart[k])}`}</small></div>
       <div class="qty"><button data-dec="${k}">−</button><span>${cart[k]}</span><button data-inc="${k}">+</button></div>
     </div>`;
   }).join("");
@@ -314,16 +382,16 @@ function setMainButton(text, visible) {
 
 function render() {
   if (sheet) {
-    setMainButton(`➕ Savatga qo‘shish · ${lineSum(sheet.p.variants[sheet.vi].price, sheet.qty)}`, true);
+    setMainButton(`➕ ${t("add")} · ${lineSum(sheet.p.variants[sheet.vi].price, sheet.qty)}`, true);
     return;
   }
   if (view === "catalog") {
     renderGrid();
     const c = cartCount();
-    setMainButton(`🛒 Savat (${c}) · ${totalText()}`, c > 0);
+    setMainButton(`🛒 ${t("cart")} (${c}) · ${totalText()}`, c > 0);
   } else {
     renderCart();
-    if (view === "checkout") setMainButton(`✅ Buyurtma berish · ${totalText()}`, true);
+    if (view === "checkout") setMainButton(`✅ ${t("order")} · ${totalText()}`, true);
   }
 }
 
@@ -365,7 +433,7 @@ function showMsg(text, cb) {
 async function sendOrder(order) {
   // Pastdagi klaviatura tugmasidan ochilgan (initData yo'q) bo'lsa: Telegram o'zi botga yuboradi.
   if (!tg.initData) { tg.sendData(JSON.stringify(order)); return; }
-  $("fallbackBtn").textContent = "⏳ Yuborilmoqda...";
+  $("fallbackBtn").textContent = "⏳ " + t("sending");
   sending = true;
   try {
     const ctrl = new AbortController();
@@ -382,14 +450,14 @@ async function sendOrder(order) {
       Object.keys(cart).forEach(k => delete cart[k]);
       tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("success");
       sending = false;
-      showMsg(`✅ Buyurtma #${data.order_id} qabul qilindi!\nTez orada operator siz bilan bog‘lanadi.`, () => tg.close());
+      showMsg(t("accepted")(data.order_id), () => tg.close());
       return;
     }
     throw new Error(data.error || ("server " + res.status));
   } catch (e) {
     sending = false;
     tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("error");
-    showMsg(`❌ Buyurtma yuborilmadi (${e.name === "AbortError" ? "server javob bermadi" : e.message}).\nQaytadan urinib ko‘ring yoki @xasanv77 ga yozing.`);
+    showMsg(t("failed")(e.name === "AbortError" ? t("noAnswer") : e.message));
   }
   render();
 }
@@ -400,10 +468,11 @@ function submitOrder() {
   if (!validate()) {
     tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("error");
     ping("invalid");
-    showMsg("Iltimos, ism, telefon va manzilni to‘g‘ri to‘ldiring");
+    showMsg(t("invalid"));
     return;
   }
   const order = {
+    lang,
     items: Object.entries(cart).map(([k, qty]) => { const [id, v] = k.split(":"); return { id: +id, v: +v, qty }; }),
     name: $("name").value.trim(),
     phone: $("phone").value.trim(),
@@ -425,10 +494,11 @@ function onBack() { sheet ? closeSheet() : showView("catalog"); }
 document.addEventListener("click", e => {
   const link = e.target.closest("[data-tg]");
   if (link) { e.preventDefault(); const url = "https://t.me/" + link.dataset.tg; inTelegram ? tg.openTelegramLink(url) : window.open(url); return; }
-  const t = e.target.closest("[data-cat],[data-add],[data-open],[data-inc],[data-dec],[data-variant],[data-sq],[data-close]");
+  const t = e.target.closest("[data-lang],[data-cat],[data-add],[data-open],[data-inc],[data-dec],[data-variant],[data-sq],[data-close]");
   if (!t) return;
   const d = t.dataset;
-  if (d.cat) { category = d.cat; renderChips(); renderGrid(); }
+  if (d.lang) setLang(d.lang);
+  else if (d.cat !== undefined) { category = d.cat; renderChips(); renderGrid(); }
   else if (d.add) setQty(d.add, 1);
   else if (d.open) openSheet(d.open);
   else if (d.inc) setQty(d.inc, cart[d.inc] + 1);
@@ -446,10 +516,11 @@ document.querySelector("footer .note").insertAdjacentHTML("beforeend", ` · ${VE
 if (inTelegram) ping("open");
 $("fallbackBtn").addEventListener("click", onMainButton);
 
-fetch("products.json?v=" + Date.now())
-  .then(r => r.json())
-  .then(data => { products = data; renderChips(); render(); })
-  .catch(() => { $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">Mahsulotlarni yuklab bo‘lmadi</div>`; });
+const load = file => fetch(file + "?v=" + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// Tarjima fayli ochilmasa ham do'kon o'zbekcha nomlar bilan ishlayveradi.
+Promise.all([load("products.json"), load("products.ru.json").catch(() => ru)])
+  .then(([data, tr]) => { products = data; ru = tr; renderChips(); render(); })
+  .catch(() => { $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">${t("loadError")}</div>`; });
 </script>
 </body>
 </html>
