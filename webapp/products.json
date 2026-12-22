@@ -39,7 +39,8 @@
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Do‘lana guli bargi, Dafna bargi, Qora andiz, Sporish, Qichitqi o‘t, Kurkuma, Dolchin, Topinambur, Qizilmiya.",
     "features": ["Qondagi qand miqdorini me’yorga keltiradi", "Oshqozon osti bezi faoliyatini qayta tiklaydi", "Diabet kasalligi alomatlarini bartaraf qiladi", "Qo‘shimcha tabiiy insulin manbai hisoblanadi"],
-    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynagan suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
+    "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynagan suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi.",
+    "warning": "Insulin yoki qand tushiruvchi dorilarni o‘zboshimchalik bilan to‘xtatmang — shifokor bilan maslahatlashing."
   },
   {
     "id": 7, "name": "Gipertoniya davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/gipertoniya.jpg",
