@@ -183,6 +183,7 @@
     "id": 26, "name": "Oltin tomir", "category": "Giyohlar", "emoji": "🌿", "image": "img/p26.jpg",
     "variants": [{"name": "Kukun", "price": 40000}, {"name": "Nastoyka 50 ml", "price": 20000}],
     "about": "Rhodiola rosea ildizi. An’anaviy ravishda charchoq va holsizlikda tetiklashtiruvchi vosita sifatida ishlatiladi.",
+    "usage": "Nastoykani ichish tartibini operatorimiz telefon orqali tushuntiradi. Ichishdan oldin so‘rang.",
     "warning": "Yuqori qon bosimi, uyqusizlik va kuchli asabiylikda ichilmaydi. Kechqurun ichish tavsiya etilmaydi. Nastoyka tarkibida spirt bor: bolalarga, homilador va emizikli ayollarga, jigar kasalligi borlarga hamda haydovchilarga mumkin emas."
   },
   {
@@ -327,7 +328,7 @@
     "variants": [{"name": "1 dona", "price": 50000}],
     "about": "An’anaviy ravishda yo‘talda ishlatiladigan giyohlar va asaldan tayyorlangan ma’jun.",
     "composition": "Asal, Qizilmiya, Zig‘ir, Arpabodiyon, Zanjabil.",
-    "usage": "1 choy qoshiq ma’junni og‘izga solib, biroz shimib turib, sekin yutiladi. Kuniga 3–4 mahal, 3 kundan 1 haftagacha.",
+    "usage": "Kattalar 1 choy qoshiq, bolalar yarim choy qoshiq ma’junni og‘izga solib, biroz shimib turib, sekin yutadi. Kuniga 3–4 mahal, 3 kundan 1 haftagacha.",
     "warning": "1 yoshgacha bo‘lgan bolalarga asal mumkin emas. Qizilmiya qon bosimini oshirishi mumkin: gipertoniya, yurak va buyrak kasalliklarida, homiladorlikda mumkin emas. Tarkibida asal bor: qandli diabetda shifokor bilan maslahatlashing. Yo‘tal uzoq davom etsa, isitma yoki nafas qisishi bo‘lsa, shifokorga murojaat qiling."
   },
   {
