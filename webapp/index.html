@@ -61,13 +61,21 @@
   .empty { text-align: center; color: var(--hint); padding: 40px 16px; }
   footer { margin: 24px 16px 0; padding: 14px; border-radius: 14px; background: var(--bg2); font-size: 13px; color: var(--hint); }
   footer a { color: var(--btn); font-weight: 600; text-decoration: none; }
+  /* Buyurtma qabul qiluvchilar: katta, bosishga qulay tugmalar */
+  .contacts { margin: 0 0 14px; }
+  .contacts .ct { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .contacts a { display: block; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: var(--accent-soft);
+                color: var(--btn); font-size: 20px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .content .contacts { margin-top: 18px; }
+  .dl { display: block; width: 100%; margin: 10px 0 0; padding: 10px; border: 1.5px solid var(--btn); border-radius: 10px;
+        background: none; color: var(--btn); font-size: 15px; font-weight: 600; cursor: pointer; }
 
   /* Mahsulot oynasi */
   #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 10; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: var(--bg);
            border-radius: 18px 18px 0 0; padding-bottom: 90px; transform: translateY(100%); transition: transform .25s; z-index: 11; }
   #sheet.open { transform: translateY(0); }
-  #sheet .hero { width: 100%; max-height: 300px; object-fit: contain; background: #f4f6f3; display: block; }
+  #sheet .hero { width: 100%; height: 300px; object-fit: contain; background: #f4f6f3; display: block; }
   #sheet .hero.emoji { display: flex; align-items: center; justify-content: center; font-size: 90px; height: 180px;
                        background: linear-gradient(135deg, #e3f0df, #c9e2c3); }
   #sheet .content { padding: 14px 16px; }
@@ -134,7 +142,7 @@
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
   <footer>
-    📩 <span data-i18n="questions">Savollar uchun:</span> <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a><br>
+    <div id="contacts"></div>
     📍 <span data-i18n="channel">Kanalimiz:</span> <a href="#" data-tg="Rayxona_shifo_namangan">@Rayxona_shifo_namangan</a>
     <div class="note"><span data-i18n="disclaimer">Mahsulotlar biologik faol qo‘shimcha (BAD) bo‘lib, dori vositasi emas. Surunkali kasalliklarda, homiladorlikda va dori qabul qilayotgan bo‘lsangiz, shifokor bilan maslahatlashing.</span></div>
   </footer>
@@ -172,7 +180,8 @@
 const tg = window.Telegram.WebApp;
 // initData pastdagi klaviatura tugmasidan ochilganda bo'sh bo'lishi mumkin, shuning uchun platformaga qaraymiz.
 const inTelegram = !!tg.initData || (!!tg.platform && tg.platform !== "unknown");
-const VERSION = "v6";
+const VERSION = "v7";
+const OPERATORS = ["xasanv77", "Abdulbosit11111"]; // buyurtma qabul qiluvchilar
 tg.ready();
 tg.expand();
 try { tg.setHeaderColor("#2e7d32"); } catch (e) {}
@@ -191,14 +200,14 @@ const TEXT = {
   uz: {
     subtitle: "Tabiiy giyohlar, choy-yig‘malar, ma’jun va malhamlar",
     hello: n => `Assalomu alaykum, ${n}! Kerakli mahsulotni tanlang`,
-    searchPh: "🔍 Qidirish: buyrak, jigar, yurak...", questions: "Savollar uchun:", channel: "Kanalimiz:",
+    searchPh: "🔍 Qidirish: buyrak, jigar, yurak...", operators: "Buyurtma qabul qiluvchilar:", download: "Suratni yuklab olish", channel: "Kanalimiz:",
     disclaimer: "Mahsulotlar biologik faol qo‘shimcha (BAD) bo‘lib, dori vositasi emas. Surunkali kasalliklarda, homiladorlikda va dori qabul qilayotgan bo‘lsangiz, shifokor bilan maslahatlashing.",
     cart: "Savat", total: "Jami:", delivery: "Yetkazib berish", name: "Ismingiz *", namePh: "Ism Familiya", phone: "Telefon *",
     address: "Manzil *", addressPh: "Viloyat, shahar/tuman, ko‘cha, uy", comment: "Izoh", commentPh: "Qo‘shimcha ma’lumot",
     payment: "To‘lov usuli", cash: "💵 Naqd", card: "💳 Karta",
     currency: "so‘m", noPrice: "Narxi kelishiladi", noPriceShort: "Kelishiladi", plusNoPrice: " + kelishiladi", price: "Narxi",
     all: "Barchasi", addAria: "Savatga qo‘shish", more: "Batafsil", nothing: "Hech narsa topilmadi", qty: "Soni",
-    composition: "Tarkibi", features: "Xususiyati", usage: "Iste’mol qilish tartibi", contact: "Batafsil ma’lumot va narx uchun:",
+    composition: "Tarkibi", features: "Xususiyati", usage: "Iste’mol qilish tartibi", contact: "Batafsil ma’lumot va narxni so‘rash uchun yozing",
     add: "Savatga qo‘shish", order: "Buyurtma berish", sending: "Yuborilmoqda...",
     accepted: id => `✅ Buyurtma #${id} qabul qilindi!\nTez orada operator siz bilan bog‘lanadi.`,
     failed: why => `❌ Buyurtma yuborilmadi (${why}).\nQaytadan urinib ko‘ring yoki @xasanv77 ga yozing.`,
@@ -208,14 +217,14 @@ const TEXT = {
   ru: {
     subtitle: "Натуральные травы, травяные чаи, маджуны и мази",
     hello: n => `Здравствуйте, ${n}! Выберите нужный товар`,
-    searchPh: "🔍 Поиск: почки, печень, сердце...", questions: "По вопросам:", channel: "Наш канал:",
+    searchPh: "🔍 Поиск: почки, печень, сердце...", operators: "Приём заказов:", download: "Скачать фото", channel: "Наш канал:",
     disclaimer: "Продукция является биологически активной добавкой (БАД), а не лекарственным средством. При хронических заболеваниях, беременности или приёме лекарств проконсультируйтесь с врачом.",
     cart: "Корзина", total: "Итого:", delivery: "Доставка", name: "Ваше имя *", namePh: "Имя и фамилия", phone: "Телефон *",
     address: "Адрес *", addressPh: "Область, город/район, улица, дом", comment: "Комментарий", commentPh: "Дополнительная информация",
     payment: "Способ оплаты", cash: "💵 Наличные", card: "💳 Карта",
     currency: "сум", noPrice: "Цена договорная", noPriceShort: "Договорная", plusNoPrice: " + договорная", price: "Цена",
     all: "Все", addAria: "Добавить в корзину", more: "Подробнее", nothing: "Ничего не найдено", qty: "Количество",
-    composition: "Состав", features: "Свойства", usage: "Способ применения", contact: "Подробности и цена:",
+    composition: "Состав", features: "Свойства", usage: "Способ применения", contact: "Напишите нам, чтобы узнать подробности и цену",
     add: "В корзину", order: "Оформить заказ", sending: "Отправляем...",
     accepted: id => `✅ Заказ #${id} принят!\nОператор скоро свяжется с вами.`,
     failed: why => `❌ Заказ не отправлен (${why}).\nПопробуйте ещё раз или напишите @xasanv77.`,
@@ -236,8 +245,11 @@ const byId = id => products.find(p => p.id == id);
 const haptic = () => tg.HapticFeedback && tg.HapticFeedback.impactOccurred("light");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const thumb = (p, cls) => p.image
-  ? `<img class="${cls}" src="${p.image}" alt="" loading="lazy">`
+  ? `<img class="${cls}" src="${p.image}" alt=""${cls === "hero" ? "" : ' loading="lazy"'}>`
   : `<div class="${cls} emoji">${p.emoji}</div>`;
+
+const contacts = () => `<div class="contacts"><div class="ct">📩 ${t("operators")}</div>${
+  OPERATORS.map(n => `<a href="#" data-tg="${n}">@${n}</a>`).join("")}</div>`;
 
 const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
 if (user) $("name").value = [user.first_name, user.last_name].filter(Boolean).join(" ");
@@ -247,6 +259,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  $("contacts").innerHTML = contacts();
   $("search").placeholder = t("searchPh");
   $("greeting").textContent = user ? t("hello")(user.first_name) : t("subtitle");
 }
@@ -336,6 +349,7 @@ function renderSheet() {
     ${thumb(p, "hero")}
     <div class="content">
       <h2>${esc(p.name)}</h2>
+      ${p.image ? `<button class="dl" data-download>⬇️ ${t("download")}</button>` : ""}
       <div class="variants">${p.variants.map((v, i) => `
         <div class="variant ${i === vi ? "active" : ""}" data-variant="${i}">${esc(term(v.name))}<b>${fmt(v.price)}</b></div>`).join("")}
       </div>
@@ -348,8 +362,24 @@ function renderSheet() {
       ${p.usage ? `<div class="h">🔺 ${t("usage")}</div><p>${esc(p.usage)}</p>` : ""}
       ${p.warning ? `<div class="warn">⚠️ ${esc(p.warning)}</div>` : ""}
       ${!p.composition || !p.usage || p.variants.some(v => v.price == null)
-        ? `<p class="note">ℹ️ ${t("contact")} <a href="#" data-tg="xasanv77">@xasanv77</a>, <a href="#" data-tg="Abdulbosit11111">@Abdulbosit11111</a></p>` : ""}
+        ? `<p class="note">ℹ️ ${t("contact")}</p>` : ""}
+      ${contacts()}
     </div>`;
+}
+// Suratni telefonga saqlash: yangi Telegram'da o'zining yuklash oynasi, eskisida surat brauzerda ochiladi.
+function downloadImage() {
+  const { p } = sheet;
+  const url = new URL(p.image, location.href).href;
+  const name = p.name.replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}' -]/gu, "").trim() + ".jpg";
+  haptic();
+  if (inTelegram) {
+    try { if (tg.isVersionAtLeast("8.0")) { tg.downloadFile({ url, file_name: name }); return; } } catch (e) {}
+    tg.openLink(url);
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
 }
 function addFromSheet() {
   const key = `${sheet.p.id}:${sheet.vi}`;
@@ -494,7 +524,7 @@ function onBack() { sheet ? closeSheet() : showView("catalog"); }
 document.addEventListener("click", e => {
   const link = e.target.closest("[data-tg]");
   if (link) { e.preventDefault(); const url = "https://t.me/" + link.dataset.tg; inTelegram ? tg.openTelegramLink(url) : window.open(url); return; }
-  const t = e.target.closest("[data-lang],[data-cat],[data-add],[data-open],[data-inc],[data-dec],[data-variant],[data-sq],[data-close]");
+  const t = e.target.closest("[data-lang],[data-cat],[data-add],[data-open],[data-inc],[data-dec],[data-variant],[data-sq],[data-close],[data-download]");
   if (!t) return;
   const d = t.dataset;
   if (d.lang) setLang(d.lang);
@@ -506,6 +536,7 @@ document.addEventListener("click", e => {
   else if (d.variant !== undefined) { sheet.vi = +d.variant; haptic(); renderSheet(); render(); }
   else if (d.sq) { sheet.qty = Math.max(1, Math.min(99, sheet.qty + +d.sq)); haptic(); renderSheet(); render(); }
   else if (d.close !== undefined) closeSheet();
+  else if (d.download !== undefined) downloadImage();
 });
 $("overlay").addEventListener("click", closeSheet);
 $("search").addEventListener("input", e => { query = e.target.value; renderGrid(); });
