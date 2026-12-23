@@ -94,7 +94,7 @@
   },
   {
     "id": 21, "name": "Topinambur kukuni", "category": "Giyohlar", "emoji": "🌻", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "O‘simlikning yosh yaproqlaridan tayyorlangan kukun.",
     "features": ["Qandli diabetda, ayniqsa 1-tur diabetda foydali", "Tabiiy insulin manbai", "Ovqat hazmini yaxshilaydi", "Qondagi glyukoza miqdorini mo‘tadillashtiradi"],
     "usage": "Damlama yoki ziravor sifatida kuniga 3 mahal ovqat bilan birga ishlatiladi.",
@@ -102,7 +102,7 @@
   },
   {
     "id": 22, "name": "Qichitqi o‘t (krapiva) kukuni", "category": "Giyohlar", "emoji": "🌿", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Ko‘p yillik dorivor o‘simlik; xalq tabobatida tozalovchi, qon ko‘paytiruvchi va yallig‘lanishga qarshi vosita sifatida ishlatiladi.",
     "composition": "Vitaminlar: A, C, K, B1, B2, B5. Minerallar: temir, kalsiy, magniy, kaliy, fosfor, kremniy. Xlorofill, flavonoidlar, taninlar.",
     "features": ["Qonni tozalaydi va ko‘paytiradi, kamqonlikda foydali", "Organizmni tozalaydi, toksinlarni chiqarishga yordam beradi", "Yallig‘lanishga qarshi: revmatizm, artrit, siydik yo‘llari yallig‘lanishida", "Immunitetni kuchaytiradi", "Ayollar salomatligi: hayz siklini tartibga soladi, og‘riqlarni kamaytiradi"],
@@ -163,13 +163,13 @@
   },
   {
     "id": 24, "name": "Rastoropsha", "category": "Giyohlar", "emoji": "🌸", "image": "img/p24.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "Alaqo‘tikan o‘simligi. An’anaviy ravishda jigar faoliyatini qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga (moychechak, bo‘yimodaron) allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
     "id": 25, "name": "Zanjabil", "category": "Giyohlar", "emoji": "🫚", "image": "img/p25.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "Ziravor; choy va taomlarga qo‘shiladi. Badanni isitadi, an’anaviy ravishda shamollash va ko‘ngil aynishida ishlatiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
   },
@@ -181,78 +181,78 @@
   },
   {
     "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "img/p27.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "C vitaminiga boy meva. Damlama va choy sifatida ichiladi.",
     "warning": "Oshqozon yarasi va kislotaligi yuqori bo‘lganlar ehtiyot bo‘lsin."
   },
   {
     "id": 28, "name": "Steviya", "category": "Giyohlar", "emoji": "🍃", "image": "img/p28.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Barglari shirin o‘simlik. Choy va ichimliklarda shakar o‘rniga ishlatiladi.",
     "warning": "Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 29, "name": "Kardamon (hil)", "category": "Giyohlar", "emoji": "🫛", "image": "img/p29.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 50000}],
     "about": "Xushbo‘y ziravor. Choy, qahva va taomlarga qo‘shiladi."
   },
   {
     "id": 30, "name": "Qistul hindiy", "category": "Giyohlar", "emoji": "🌿", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Sharq tabobatida qadimdan ishlatib kelinadigan ildiz.",
     "warning": "Homilador va emizikli ayollarga mumkin emas. Ishlatishdan oldin mutaxassis bilan maslahatlashing."
   },
   {
     "id": 31, "name": "Dolchin (kassiya)", "category": "Giyohlar", "emoji": "🪵", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Xushbo‘y ziravor. Choy, shirinlik va taomlarga qo‘shiladi.",
     "warning": "Kassiya dolchinini ko‘p miqdorda uzoq vaqt iste’mol qilmang: tarkibidagi kumarin jigarga zarar qilishi mumkin."
   },
   {
     "id": 32, "name": "Kurkuma", "category": "Giyohlar", "emoji": "🟡", "image": "img/p32.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Sariq rangli ziravor. Taom, choy va sutga qo‘shiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
   },
   {
     "id": 33, "name": "Hilba (shambala)", "category": "Giyohlar", "emoji": "🌱", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "Shambala urug‘i. Ziravor va damlama sifatida ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas. Qand tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 34, "name": "Qizilmiya", "category": "Giyohlar", "emoji": "🌿", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Shirin ta’mli ildiz. An’anaviy ravishda yo‘talda damlama qilib ichiladi.",
     "warning": "Qon bosimini oshirishi mumkin. Gipertoniya, yurak va buyrak kasalliklarida, homiladorlikda mumkin emas. Uzoq vaqt ichilmaydi."
   },
   {
     "id": 35, "name": "Sano", "category": "Giyohlar", "emoji": "🍂", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Surgi ta’siriga ega o‘simlik. Qabziyatda qisqa muddat ishlatiladi.",
     "warning": "Bir haftadan ortiq ichilmaydi. Homiladorlikda, 12 yoshgacha bolalarga, ichak yallig‘lanishi va ichak tutilishida mumkin emas."
   },
   {
     "id": 36, "name": "Arpabodiyon", "category": "Giyohlar", "emoji": "🌾", "image": "img/p36.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "Xushbo‘y urug‘. Choy qilib ichiladi, an’anaviy ravishda qorin dam bo‘lganda ishlatiladi.",
     "warning": "Homiladorlikda shifokor bilan maslahatlashing."
   },
   {
     "id": 37, "name": "Kundur", "category": "Giyohlar", "emoji": "🟤", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 50000}],
     "about": "Boswellia daraxtining xushbo‘y smolasi. Sharq tabobatida qadimdan ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas."
   },
   {
     "id": 38, "name": "Kiyiko‘t", "category": "Giyohlar", "emoji": "🌿", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 40000}],
     "about": "Tog‘da o‘sadigan xushbo‘y giyoh. Choy qilib damlab ichiladi, taomga ham qo‘shiladi.",
     "warning": "Homiladorlikda va qon bosimi past bo‘lganda shifokor bilan maslahatlashing."
   },
   {
     "id": 39, "name": "Karkade", "category": "Giyohlar", "emoji": "🌺", "image": "img/p39.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 30000}],
     "about": "Gibiskus gulidan tayyorlanadigan nordon qizil choy. Issiq va sovuq holda ichiladi.",
     "warning": "Qon bosimini tushirishi mumkin. Homiladorlikda va oshqozon yarasida ichish tavsiya etilmaydi."
   },
