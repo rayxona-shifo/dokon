@@ -132,7 +132,7 @@
     "warning": "Biologik faol qo‘shimcha (BAD), dori vositasi emas."
   },
   {
-    "id": 13, "name": "Tozalovchi ma’jun", "category": "Ma’junlar", "emoji": "🍯", "image": "",
+    "id": 13, "name": "Tozalovchi ma’jun", "category": "Ma’junlar", "emoji": "🍯", "image": "img/p13.jpg",
     "variants": [{"name": "1 dona", "price": 50000}],
     "composition": "Qora halila, Sariq halila, Arpabodiyon, Uzun murch, Asal.",
     "features": ["Oshqozon va ichaklarni tozalaydi, ichaklar faoliyatini yaxshilaydi", "Jigardagi buzilgan xiltlarni haydab tozalaydi", "Hazmsizlik, gaz, qabziyat, qo‘lanj, o‘t dimlanishi va shishlarni ketkazadi", "Quvvatni oshiradi, teri rangini tiniqlashtiradi", "Ko‘rish qobiliyatiga foyda qiladi, endokrin tizimi faoliyatini me’yorlashtiradi", "Varikoz va gemorroy kasalliklarida foydali", "Ishtaha bo‘g‘uvchi va ozdiruvchi, qon suyultiruvchi; qon aylanishi va moddalar almashinuvini tezlashtiradi"],
@@ -140,7 +140,7 @@
     "warning": "Homiladorlikning ilk davrida va 2 yoshgacha bo‘lgan bolalarga mumkin emas!"
   },
   {
-    "id": 14, "name": "Trifasal", "category": "Ma’junlar", "emoji": "🍯", "image": "",
+    "id": 14, "name": "Trifasal", "category": "Ma’junlar", "emoji": "🍯", "image": "img/p14.jpg",
     "variants": [{"name": "1 dona", "price": 70000}],
     "composition": "Amla (omila), Haritaki (halila), Bibhitaki (balila) kukunlari va asal. Ayurveda dorivorlari ichida eng mashhuri.",
     "features": ["Antioksidant, yallig‘lanishga qarshi", "Immunitetni tartibga soladi, jigarni himoya qiladi", "Harorat tushiruvchi, og‘riq qoldiruvchi, antibakterial", "Qondagi qandni pasaytiradi", "To‘qimalar tiklanishini kuchaytiradi, asab tizimini himoya qiladi", "Oshqozon-ichak xastaliklari, qabziyat, disbakterioz (antibiotiklardan keyin) holatlarida", "Dermatit, allergiya, yo‘tal, mavsumiy shamollash, stress va surunkali charchoqda"],
@@ -186,7 +186,7 @@
     "warning": "Oshqozon yarasi va kislotaligi yuqori bo‘lganlar ehtiyot bo‘lsin."
   },
   {
-    "id": 28, "name": "Steviya", "category": "Giyohlar", "emoji": "🍃", "image": "",
+    "id": 28, "name": "Steviya", "category": "Giyohlar", "emoji": "🍃", "image": "img/p28.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Barglari shirin o‘simlik. Choy va ichimliklarda shakar o‘rniga ishlatiladi.",
     "warning": "Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
@@ -209,7 +209,7 @@
     "warning": "Kassiya dolchinini ko‘p miqdorda uzoq vaqt iste’mol qilmang: tarkibidagi kumarin jigarga zarar qilishi mumkin."
   },
   {
-    "id": 32, "name": "Kurkuma", "category": "Giyohlar", "emoji": "🟡", "image": "",
+    "id": 32, "name": "Kurkuma", "category": "Giyohlar", "emoji": "🟡", "image": "img/p32.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Sariq rangli ziravor. Taom, choy va sutga qo‘shiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
@@ -251,7 +251,7 @@
     "warning": "Homiladorlikda va qon bosimi past bo‘lganda shifokor bilan maslahatlashing."
   },
   {
-    "id": 39, "name": "Karkade", "category": "Giyohlar", "emoji": "🌺", "image": "",
+    "id": 39, "name": "Karkade", "category": "Giyohlar", "emoji": "🌺", "image": "img/p39.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Gibiskus gulidan tayyorlanadigan nordon qizil choy. Issiq va sovuq holda ichiladi.",
     "warning": "Qon bosimini tushirishi mumkin. Homiladorlikda va oshqozon yarasida ichish tavsiya etilmaydi."
@@ -275,7 +275,7 @@
     "warning": "Tarkibida qand ko‘p. Qandli diabetda tavsiya etilmaydi."
   },
   {
-    "id": 43, "name": "Zig‘ir yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫗", "image": "",
+    "id": 43, "name": "Zig‘ir yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫗", "image": "img/p43.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Omega-3 yog‘ kislotalariga boy yog‘. Salat va tayyor taomga qo‘shiladi. Qizdirilmaydi, sovuq va qorong‘i joyda saqlanadi.",
     "warning": "Qon suyultiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
@@ -287,19 +287,19 @@
     "warning": "Homiladorlikda mumkin emas. Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
-    "id": 45, "name": "Rastoropsha yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🌸", "image": "",
+    "id": 45, "name": "Rastoropsha yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🌸", "image": "img/p45.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Rastoropsha urug‘idan olingan yog‘. An’anaviy ravishda jigarni qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
-    "id": 46, "name": "Kunjut yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫙", "image": "",
+    "id": 46, "name": "Kunjut yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫙", "image": "img/p46.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Kunjut urug‘idan olingan yog‘. Salat va taomlarga qo‘shiladi.",
     "warning": "Kunjutga allergiyasi borlarga mumkin emas."
   },
   {
-    "id": 47, "name": "Oshqovoq urug‘i yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🎃", "image": "",
+    "id": 47, "name": "Oshqovoq urug‘i yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🎃", "image": "img/p47.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Oshqovoq urug‘idan olingan yog‘. Salat va tayyor taomlarga qo‘shiladi."
   },
