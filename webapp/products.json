@@ -117,6 +117,7 @@
   {
     "id": 23, "name": "Sikanjubin", "category": "Ichimliklar", "emoji": "🍯", "image": "",
     "variants": [{"name": "100 ml", "price": 20000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Sirka va asaldan tayyorlangan ichimlik. Ibn Sinoning “Sikanjubin haqida risola” asariga asoslangan.",
     "composition": "Sirka, asal.",
     "features": ["Haroratni tushiradi, balg‘amni chiqaradi", "Jigar va taloqdagi tiqilmalarni ochadi", "Qonni suyultiradi, qon aylanishini yaxshilaydi", "Ishtahani ochadi, ovqat hazm qilishni yaxshilaydi", "O‘pkadagi quyuq xiltlarni parchalaydi, yo‘tal va astmada foydali", "G‘arg‘ara qilinganda tomoq og‘rig‘i va og‘iz hidiga foyda qiladi"],
@@ -170,12 +171,14 @@
   {
     "id": 24, "name": "Rastoropsha", "category": "Giyohlar", "emoji": "🌸", "image": "img/p24.jpg",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Alaqo‘tikan o‘simligi. An’anaviy ravishda jigar faoliyatini qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga (moychechak, bo‘yimodaron) allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
     "id": 25, "name": "Zanjabil", "category": "Giyohlar", "emoji": "🫚", "image": "img/p25.jpg",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Ziravor; choy va taomlarga qo‘shiladi. Badanni isitadi, an’anaviy ravishda shamollash va ko‘ngil aynishida ishlatiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
   },
@@ -189,130 +192,152 @@
   {
     "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "img/p27.jpg",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "C vitaminiga boy meva. Damlama va choy sifatida ichiladi.",
     "warning": "Oshqozon yarasi va kislotaligi yuqori bo‘lganlar ehtiyot bo‘lsin."
   },
   {
     "id": 28, "name": "Steviya", "category": "Giyohlar", "emoji": "🍃", "image": "img/p28.jpg",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Barglari shirin o‘simlik. Choy va ichimliklarda shakar o‘rniga ishlatiladi.",
     "warning": "Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 29, "name": "Kardamon (hil)", "category": "Giyohlar", "emoji": "🫛", "image": "img/p29.jpg",
     "variants": [{"name": "1 dona", "price": 50000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Xushbo‘y ziravor. Choy, qahva va taomlarga qo‘shiladi."
   },
   {
     "id": 30, "name": "Qistul hindiy", "category": "Giyohlar", "emoji": "🌿", "image": "",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Sharq tabobatida qadimdan ishlatib kelinadigan ildiz.",
     "warning": "Homilador va emizikli ayollarga mumkin emas. Ishlatishdan oldin mutaxassis bilan maslahatlashing."
   },
   {
     "id": 31, "name": "Dolchin (kassiya)", "category": "Giyohlar", "emoji": "🪵", "image": "",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Xushbo‘y ziravor. Choy, shirinlik va taomlarga qo‘shiladi.",
     "warning": "Kassiya dolchinini ko‘p miqdorda uzoq vaqt iste’mol qilmang: tarkibidagi kumarin jigarga zarar qilishi mumkin."
   },
   {
     "id": 32, "name": "Kurkuma", "category": "Giyohlar", "emoji": "🟡", "image": "img/p32.jpg",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Sariq rangli ziravor. Taom, choy va sutga qo‘shiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
   },
   {
     "id": 33, "name": "Hilba (shambala)", "category": "Giyohlar", "emoji": "🌱", "image": "",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Shambala urug‘i. Ziravor va damlama sifatida ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas. Qand tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 34, "name": "Qizilmiya", "category": "Giyohlar", "emoji": "🌿", "image": "",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Shirin ta’mli ildiz. An’anaviy ravishda yo‘talda damlama qilib ichiladi.",
     "warning": "Qon bosimini oshirishi mumkin. Gipertoniya, yurak va buyrak kasalliklarida, homiladorlikda mumkin emas. Uzoq vaqt ichilmaydi."
   },
   {
     "id": 35, "name": "Sano", "category": "Giyohlar", "emoji": "🍂", "image": "",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Surgi ta’siriga ega o‘simlik. Qabziyatda qisqa muddat ishlatiladi.",
     "warning": "Bir haftadan ortiq ichilmaydi. Homiladorlikda, 12 yoshgacha bolalarga, ichak yallig‘lanishi va ichak tutilishida mumkin emas."
   },
   {
     "id": 36, "name": "Arpabodiyon", "category": "Giyohlar", "emoji": "🌾", "image": "img/p36.jpg",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Xushbo‘y urug‘. Choy qilib ichiladi, an’anaviy ravishda qorin dam bo‘lganda ishlatiladi.",
     "warning": "Homiladorlikda shifokor bilan maslahatlashing."
   },
   {
     "id": 37, "name": "Kundur", "category": "Giyohlar", "emoji": "🟤", "image": "",
     "variants": [{"name": "1 dona", "price": 50000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Boswellia daraxtining xushbo‘y smolasi. Sharq tabobatida qadimdan ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas."
   },
   {
     "id": 38, "name": "Kiyiko‘t", "category": "Giyohlar", "emoji": "🌿", "image": "",
     "variants": [{"name": "1 dona", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Tog‘da o‘sadigan xushbo‘y giyoh. Choy qilib damlab ichiladi, taomga ham qo‘shiladi.",
     "warning": "Homiladorlikda va qon bosimi past bo‘lganda shifokor bilan maslahatlashing."
   },
   {
     "id": 39, "name": "Karkade", "category": "Giyohlar", "emoji": "🌺", "image": "img/p39.jpg",
     "variants": [{"name": "1 dona", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Gibiskus gulidan tayyorlanadigan nordon qizil choy. Issiq va sovuq holda ichiladi.",
     "warning": "Qon bosimini tushirishi mumkin. Homiladorlikda va oshqozon yarasida ichish tavsiya etilmaydi."
   },
   {
     "id": 40, "name": "Olma sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍎", "image": "",
     "variants": [{"name": "100 ml", "price": 10000}, {"name": "500 ml", "price": 50000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Olmadan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
     "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
   },
   {
     "id": 41, "name": "Uzum sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
     "variants": [{"name": "500 ml", "price": 50000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Uzumdan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
     "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
   },
   {
     "id": 42, "name": "Uzum shinni", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
     "variants": [{"name": "250 ml", "price": 30000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Uzum sharbatini quyultirib tayyorlangan tabiiy shirinlik.",
     "warning": "Tarkibida qand ko‘p. Qandli diabetda tavsiya etilmaydi."
   },
   {
     "id": 43, "name": "Zig‘ir yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫗", "image": "img/p43.jpg",
     "variants": [{"name": "100 ml", "price": 30000}, {"name": "250 ml", "price": 70000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Omega-3 yog‘ kislotalariga boy yog‘. Salat va tayyor taomga qo‘shiladi. Qizdirilmaydi, sovuq va qorong‘i joyda saqlanadi.",
     "warning": "Qon suyultiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 44, "name": "Sedana yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "⚫", "image": "",
     "variants": [{"name": "100 ml", "price": 50000}, {"name": "250 ml", "price": 120000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Qora sedana urug‘idan olingan yog‘. Sharq tabobatida qadimdan ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas. Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 45, "name": "Rastoropsha yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🌸", "image": "img/p45.jpg",
     "variants": [{"name": "100 ml", "price": 50000}, {"name": "250 ml", "price": 120000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Rastoropsha urug‘idan olingan yog‘. An’anaviy ravishda jigarni qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
     "id": 46, "name": "Kunjut yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫙", "image": "img/p46.jpg",
     "variants": [{"name": "100 ml", "price": 30000}, {"name": "250 ml", "price": 70000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Kunjut urug‘idan olingan yog‘. Salat va taomlarga qo‘shiladi.",
     "warning": "Kunjutga allergiyasi borlarga mumkin emas."
   },
   {
     "id": 47, "name": "Oshqovoq urug‘i yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🎃", "image": "img/p47.jpg",
     "variants": [{"name": "100 ml", "price": 50000}, {"name": "250 ml", "price": 120000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Oshqovoq urug‘idan olingan yog‘. Salat va tayyor taomlarga qo‘shiladi."
   },
   {
     "id": 48, "name": "Zaytun yog‘i (Pomace)", "category": "Yog‘, sirka va shinni", "emoji": "🫒", "image": "",
     "variants": [{"name": "100 ml", "price": 15000}, {"name": "250 ml", "price": 40000}],
+    "usage": "Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
     "about": "Zaytun turpidan olinadigan tozalangan yog‘. Taom pishirish va qovurishga mos. Bu “Extra Virgin” turi emas."
   },
   {
@@ -333,7 +358,7 @@
   },
   {
     "id": 51, "name": "Kaolin (oq gil)", "category": "Malhamlar", "emoji": "🤍", "image": "img/p51.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "1 dona", "price": 20000}],
     "about": "Tabiiy oq gil kukuni. Faqat sirtga surtiladi.",
     "composition": "Kaolin (oq gil).",
     "usage": "Sirtga surtiladi. Ishlatish tartibini operatorimiz telefon orqali tushuntiradi.",
