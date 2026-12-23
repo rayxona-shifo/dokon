@@ -162,25 +162,25 @@
     "usage": "Har kuni kech yotish oldidan malhamni orqa yo‘ldan boshlab, ikki oyoq orasi, moyaklar, zakar va kindikka qadar yaxshilab surtib, yumshoq mato qo‘yib, ichki kiyimni kiyib yotiladi."
   },
   {
-    "id": 24, "name": "Rastoropsha", "category": "Giyohlar", "emoji": "🌸", "image": "",
+    "id": 24, "name": "Rastoropsha", "category": "Giyohlar", "emoji": "🌸", "image": "img/p24.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Alaqo‘tikan o‘simligi. An’anaviy ravishda jigar faoliyatini qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga (moychechak, bo‘yimodaron) allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
-    "id": 25, "name": "Zanjabil", "category": "Giyohlar", "emoji": "🫚", "image": "",
+    "id": 25, "name": "Zanjabil", "category": "Giyohlar", "emoji": "🫚", "image": "img/p25.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Ziravor; choy va taomlarga qo‘shiladi. Badanni isitadi, an’anaviy ravishda shamollash va ko‘ngil aynishida ishlatiladi.",
     "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
   },
   {
-    "id": 26, "name": "Oltin tomir", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "id": 26, "name": "Oltin tomir", "category": "Giyohlar", "emoji": "🌿", "image": "img/p26.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Rhodiola rosea ildizi. An’anaviy ravishda charchoq va holsizlikda tetiklashtiruvchi vosita sifatida ishlatiladi.",
     "warning": "Yuqori qon bosimi, uyqusizlik va kuchli asabiylikda ichilmaydi. Kechqurun ichish tavsiya etilmaydi."
   },
   {
-    "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "",
+    "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "img/p27.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "C vitaminiga boy meva. Damlama va choy sifatida ichiladi.",
     "warning": "Oshqozon yarasi va kislotaligi yuqori bo‘lganlar ehtiyot bo‘lsin."
@@ -233,7 +233,7 @@
     "warning": "Bir haftadan ortiq ichilmaydi. Homiladorlikda, 12 yoshgacha bolalarga, ichak yallig‘lanishi va ichak tutilishida mumkin emas."
   },
   {
-    "id": 36, "name": "Arpabodiyon", "category": "Giyohlar", "emoji": "🌾", "image": "",
+    "id": 36, "name": "Arpabodiyon", "category": "Giyohlar", "emoji": "🌾", "image": "img/p36.jpg",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Xushbo‘y urug‘. Choy qilib ichiladi, an’anaviy ravishda qorin dam bo‘lganda ishlatiladi.",
     "warning": "Homiladorlikda shifokor bilan maslahatlashing."
@@ -307,5 +307,13 @@
     "id": 48, "name": "Zaytun yog‘i (Pomace)", "category": "Yog‘, sirka va shinni", "emoji": "🫒", "image": "",
     "variants": [{"name": "1 dona", "price": null}],
     "about": "Zaytun turpidan olinadigan tozalangan yog‘. Taom pishirish va qovurishga mos. Bu “Extra Virgin” turi emas."
+  },
+  {
+    "id": 49, "name": "Gijja davosi (komplekt)", "category": "Komplektlar", "emoji": "📦", "image": "img/p49.jpg",
+    "variants": [{"name": "1 komplekt", "price": 120000}],
+    "about": "Komplektda 3 ta mahsulot: Gijja davosi kukuni, Yong‘oq nastoykasi va Uzum shinnisi.",
+    "composition": "Gijja davosi kukuni, Yong‘oq nastoykasi (spirtda tayyorlangan), Uzum shinnisi.",
+    "usage": "Ishlatish tartibi alohida tushuntiriladi. Ichishdan oldin operatorimizdan so‘rang.",
+    "warning": "Nastoyka tarkibida spirt bor. Bolalarga, homilador va emizikli ayollarga, jigar kasalligi borlarga hamda haydovchilarga mumkin emas. Yong‘oqqa allergiyasi borlarga mumkin emas. Uzum shinnisida qand ko‘p: qandli diabetda shifokor bilan maslahatlashing."
   }
 ]
