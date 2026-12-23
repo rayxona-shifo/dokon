@@ -116,7 +116,7 @@
   },
   {
     "id": 23, "name": "Sikanjubin", "category": "Ichimliklar", "emoji": "🍯", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "100 ml", "price": 20000}],
     "about": "Sirka va asaldan tayyorlangan ichimlik. Ibn Sinoning “Sikanjubin haqida risola” asariga asoslangan.",
     "composition": "Sirka, asal.",
     "features": ["Haroratni tushiradi, balg‘amni chiqaradi", "Jigar va taloqdagi tiqilmalarni ochadi", "Qonni suyultiradi, qon aylanishini yaxshilaydi", "Ishtahani ochadi, ovqat hazm qilishni yaxshilaydi", "O‘pkadagi quyuq xiltlarni parchalaydi, yo‘tal va astmada foydali", "G‘arg‘ara qilinganda tomoq og‘rig‘i va og‘iz hidiga foyda qiladi"],
@@ -181,9 +181,9 @@
   },
   {
     "id": 26, "name": "Oltin tomir", "category": "Giyohlar", "emoji": "🌿", "image": "img/p26.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kukun", "price": 40000}, {"name": "Nastoyka 50 ml", "price": 20000}],
     "about": "Rhodiola rosea ildizi. An’anaviy ravishda charchoq va holsizlikda tetiklashtiruvchi vosita sifatida ishlatiladi.",
-    "warning": "Yuqori qon bosimi, uyqusizlik va kuchli asabiylikda ichilmaydi. Kechqurun ichish tavsiya etilmaydi."
+    "warning": "Yuqori qon bosimi, uyqusizlik va kuchli asabiylikda ichilmaydi. Kechqurun ichish tavsiya etilmaydi. Nastoyka tarkibida spirt bor: bolalarga, homilador va emizikli ayollarga, jigar kasalligi borlarga hamda haydovchilarga mumkin emas."
   },
   {
     "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "img/p27.jpg",
@@ -264,19 +264,19 @@
   },
   {
     "id": 40, "name": "Olma sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍎", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "100 ml", "price": 10000}, {"name": "500 ml", "price": 50000}],
     "about": "Olmadan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
     "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
   },
   {
     "id": 41, "name": "Uzum sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "500 ml", "price": 50000}],
     "about": "Uzumdan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
     "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
   },
   {
     "id": 42, "name": "Uzum shinni", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "250 ml", "price": 30000}],
     "about": "Uzum sharbatini quyultirib tayyorlangan tabiiy shirinlik.",
     "warning": "Tarkibida qand ko‘p. Qandli diabetda tavsiya etilmaydi."
   },

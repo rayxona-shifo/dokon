@@ -307,7 +307,7 @@ function renderGrid() {
     // Har bir idish (Kichik / Katta) alohida qator: bir bosishda savatga qo'shiladi, soni alohida hisoblanadi.
     const rows = p.variants.map((v, i) => {
       const key = `${p.id}:${i}`, q = cart[key] || 0;
-      const label = p.variants.length > 1 ? esc(term(v.name).replace(/ (idish|упаковка)$/i, "")) : t("price");
+      const label = p.variants.length > 1 || / ml$/.test(v.name) ? esc(term(v.name).replace(/ (idish|упаковка)$/i, "")) : t("price");
       const ctrl = q
         ? `<div class="qty"><button data-dec="${key}">−</button><span>${q}</span><button data-inc="${key}">+</button></div>`
         : `<button class="add" data-add="${key}" aria-label="${t("addAria")}">+</button>`;
