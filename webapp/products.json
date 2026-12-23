@@ -276,36 +276,36 @@
   },
   {
     "id": 43, "name": "Zig‘ir yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫗", "image": "img/p43.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 30000}, {"name": "Katta idish", "price": 70000}],
     "about": "Omega-3 yog‘ kislotalariga boy yog‘. Salat va tayyor taomga qo‘shiladi. Qizdirilmaydi, sovuq va qorong‘i joyda saqlanadi.",
     "warning": "Qon suyultiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 44, "name": "Sedana yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "⚫", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 50000}, {"name": "Katta idish", "price": 120000}],
     "about": "Qora sedana urug‘idan olingan yog‘. Sharq tabobatida qadimdan ishlatiladi.",
     "warning": "Homiladorlikda mumkin emas. Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
   },
   {
     "id": 45, "name": "Rastoropsha yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🌸", "image": "img/p45.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 50000}, {"name": "Katta idish", "price": 120000}],
     "about": "Rastoropsha urug‘idan olingan yog‘. An’anaviy ravishda jigarni qo‘llab-quvvatlash uchun ishlatiladi.",
     "warning": "Murakkabguldoshlarga allergiyasi borlar ehtiyot bo‘lsin."
   },
   {
     "id": 46, "name": "Kunjut yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫙", "image": "img/p46.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 30000}, {"name": "Katta idish", "price": 70000}],
     "about": "Kunjut urug‘idan olingan yog‘. Salat va taomlarga qo‘shiladi.",
     "warning": "Kunjutga allergiyasi borlarga mumkin emas."
   },
   {
     "id": 47, "name": "Oshqovoq urug‘i yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🎃", "image": "img/p47.jpg",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 50000}, {"name": "Katta idish", "price": 120000}],
     "about": "Oshqovoq urug‘idan olingan yog‘. Salat va tayyor taomlarga qo‘shiladi."
   },
   {
     "id": 48, "name": "Zaytun yog‘i (Pomace)", "category": "Yog‘, sirka va shinni", "emoji": "🫒", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 15000}, {"name": "Katta idish", "price": 40000}],
     "about": "Zaytun turpidan olinadigan tozalangan yog‘. Taom pishirish va qovurishga mos. Bu “Extra Virgin” turi emas."
   },
   {
@@ -315,5 +315,13 @@
     "composition": "Gijja davosi kukuni, Yong‘oq nastoykasi (spirtda tayyorlangan), Uzum shinnisi.",
     "usage": "Ishlatish tartibi alohida tushuntiriladi. Ichishdan oldin operatorimizdan so‘rang.",
     "warning": "Nastoyka tarkibida spirt bor. Bolalarga, homilador va emizikli ayollarga, jigar kasalligi borlarga hamda haydovchilarga mumkin emas. Yong‘oqqa allergiyasi borlarga mumkin emas. Uzum shinnisida qand ko‘p: qandli diabetda shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 50, "name": "Yo‘tal davosi ma’juni", "category": "Ma’junlar", "emoji": "🍯", "image": "img/p50.jpg",
+    "variants": [{"name": "1 dona", "price": 50000}],
+    "about": "An’anaviy ravishda yo‘talda ishlatiladigan giyohlar va asaldan tayyorlangan ma’jun.",
+    "composition": "Asal, Qizilmiya, Zig‘ir, Arpabodiyon, Zanjabil.",
+    "usage": "1 choy qoshiq ma’junni og‘izga solib, biroz shimib turib, sekin yutiladi. Kuniga 3–4 mahal, 3 kundan 1 haftagacha.",
+    "warning": "1 yoshgacha bo‘lgan bolalarga asal mumkin emas. Qizilmiya qon bosimini oshirishi mumkin: gipertoniya, yurak va buyrak kasalliklarida, homiladorlikda mumkin emas. Tarkibida asal bor: qandli diabetda shifokor bilan maslahatlashing. Yo‘tal uzoq davom etsa, isitma yoki nafas qisishi bo‘lsa, shifokorga murojaat qiling."
   }
 ]
