@@ -1,41 +1,41 @@
 [
   {
-    "id": 1, "name": "Buyrak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/buyrak.jpg",
+    "id": 1, "name": "Buyrak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/p1.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Qirqbo‘g‘im, Zubturum, Qichitqi o‘t, Pol-pola, Yalpiz, Na’matak, Moychechak, Sporish, Ukrop urug‘i, Makkajo‘xori popugi, Qizilmiya ildizi.",
     "features": ["Buyrak kasalliklarining barchasida foydali bo‘lib, buzilgan faoliyatni tiklaydi", "Shamollashlarni bartaraf qiladi, og‘riqni qoldiradi", "Tosh va tuzlarni asta-sekin eritadi", "Mo‘tadil siydik haydovchi hisoblanadi"],
     "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
   },
   {
-    "id": 2, "name": "Buyrak tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/buyrak-tosh.jpg",
+    "id": 2, "name": "Buyrak tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫘", "image": "img/p2.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Ro‘yan, Zubturum, Qirqbo‘g‘im, Qichitqi o‘t, Pol-pola, Yalpiz, Na’matak, Moychechak, Sporish, Ukrop urug‘i, Makkajo‘xori popugi, Qizilmiya ildizi.",
     "features": ["Buyrak kasalliklarining barchasida foydali bo‘lib, buzilgan faoliyatni tiklaydi", "Shamollashlarni bartaraf qiladi, og‘riqni qoldiradi", "Tosh va tuzlarni asta-sekin eritadi", "Mo‘tadil siydik haydovchi hisoblanadi"],
     "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
   },
   {
-    "id": 3, "name": "Jigar davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/jigar.jpg",
+    "id": 3, "name": "Jigar davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/p3.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Rastoropsha, Bo‘znoch, Na’matak, Qoqio‘t, Tirnoqgul, Sporish, Qichitqi o‘t, Achchiq shuvoq, Yalpiz, Moychechak, Dalachoy, Makkajo‘xori popugi, Kurkuma, Dastarbosh, Ro‘yan.",
     "features": ["Gepatitning barcha turlarida jigar faoliyatini yaxshilab, to‘qimalarini qayta tiklaydi", "O‘t yo‘llarini tozalab, safroni haydaydi", "Jigar sirrozining dastlabki bosqichlarida jigar hujayralarini qayta tiklaydi", "Ovqat hazmini yaxshilaydi, qabziyatni davolaydi"],
     "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
   },
   {
-    "id": 4, "name": "Allergiya davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌼", "image": "img/allergiya.jpg",
+    "id": 4, "name": "Allergiya davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌼", "image": "img/p4.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Chereda, Arslonquyruq, Moychechak, Tirnoqgul, Yalpiz, Dafna bargi.",
     "features": ["Allergiyaning barcha turlarida foydali", "Tinchlantiruvchi, og‘riq qoldiruvchi", "Siydik va safro haydovchi", "Yallig‘lanishga qarshi", "Uyqu va asabni yaxshilaydi"],
     "usage": "1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda ertalab nahorga va kech yotish oldidan ichiladi. Teridagi allergik o‘zgarishlarda shu damlama bilan terini har 2 soatda ho‘llab turiladi."
   },
   {
-    "id": 5, "name": "Kamqonlik davosi choyi", "category": "Choy-yig‘malar", "emoji": "🩸", "image": "img/kamqonlik.jpg",
+    "id": 5, "name": "Kamqonlik davosi choyi", "category": "Choy-yig‘malar", "emoji": "🩸", "image": "img/p5.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Dalachoy, Qizilmiya ildizi, Bo‘yimodaron, Chereda, Achchiq shuvoq, Na’matak, Qichitqi o‘t, Qora andiz ildizi, Yalpiz.",
     "features": ["Kelib chiqishi har xil bo‘lgan kamqonlik holatlarining barchasiga yaxshi davo bo‘ladi", "Immunitetni oshiradi", "Oshqozon-ichak tizimi, jigar, taloq va o‘t yo‘llarini tozalaydi", "Asabni tinchlantiradi, quvvatni ko‘paytiradi"],
     "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqat bilan birga ichiladi."
   },
   {
-    "id": 6, "name": "Diabet davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/diabet.jpg",
+    "id": 6, "name": "Diabet davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/p6.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Do‘lana guli bargi, Dafna bargi, Qora andiz, Sporish, Qichitqi o‘t, Kurkuma, Dolchin, Topinambur, Qizilmiya.",
     "features": ["Qondagi qand miqdorini me’yorga keltiradi", "Oshqozon osti bezi faoliyatini qayta tiklaydi", "Diabet kasalligi alomatlarini bartaraf qiladi", "Qo‘shimcha tabiiy insulin manbai hisoblanadi"],
@@ -43,46 +43,46 @@
     "warning": "Insulin yoki qand tushiruvchi dorilarni o‘zboshimchalik bilan to‘xtatmang — shifokor bilan maslahatlashing."
   },
   {
-    "id": 7, "name": "Gipertoniya davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/gipertoniya.jpg",
+    "id": 7, "name": "Gipertoniya davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "🌿", "image": "img/p7.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Tog‘ yalpiz, Yalpiz, Do‘lana guli bargi, Ukrop urug‘i, Tirnoqgul, Na’matak, Bo‘yimodaron, Limono‘t, Qashqarbeda, Arslonquyruq, Kiyiko‘t, Sporish.",
     "features": ["Qon bosimini me’yorga keltiradi", "Qonni suyultiradi", "Uyquni yaxshilaydi, asabni tinchlantiradi", "Yurakni baquvvat qiladi", "Ishtahani ochadi, immunitetni ko‘taradi"],
     "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
   },
   {
-    "id": 8, "name": "Yurak davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "❤️", "image": "img/yurak.jpg",
+    "id": 8, "name": "Yurak davosi yig‘masi", "category": "Choy-yig‘malar", "emoji": "❤️", "image": "img/p8.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Arslonquyruq, Jambil, Moychechak, Yalpiz, Do‘lana guli bargi, Do‘lana ekstrakti, Qizilmiya ildizi, Qirqbo‘g‘im, Tirnoqgul, Qichitqi o‘t, Valeriana, Melissa (limono‘t), Kardamon (xil).",
     "features": ["Barcha turdagi yurak kasalliklarida yaxshi samara beradi", "Yurakdagi og‘riq va sanchiqlarni qoldiradi", "Yurak o‘ynashi, tez urishi va quvvatsizligini davolaydi"],
     "usage": "1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda ertalab nahorga va kech yotish oldidan asta-sekin ichiladi."
   },
   {
-    "id": 9, "name": "Oshqozon-ichak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/oshqozon-ichak.jpg",
+    "id": 9, "name": "Oshqozon-ichak davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/p9.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Moychechak, Dalachoy, Tirnoqgul, Yalpiz, Chereda, Bo‘yimodaron, Anis, Qizilmiya ildizi, Bo‘znoch, Qora andiz ildizi.",
     "features": ["Oshqozon, o‘n ikki barmoqli ichak, ingichka ichak va butun ovqat hazm qilish tizimidagi shamollashni bartaraf qiladi", "Og‘riqlarni to‘xtatadi", "Tizim faoliyatini yaxshilaydi"],
     "usage": "1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda kuniga 3 mahal ovqatdan yarim soat avval ichiladi."
   },
   {
-    "id": 10, "name": "Ozdiruvchi yig‘ma choyi", "category": "Choy-yig‘malar", "emoji": "🍵", "image": "img/ozdiruvchi.jpg",
+    "id": 10, "name": "Ozdiruvchi yig‘ma choyi", "category": "Choy-yig‘malar", "emoji": "🍵", "image": "img/p10.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Mavrak, Tog‘ rayhon, Arpabodiyon, Ukrop urug‘i, Sano, Moychechak, Yalpiz, Bo‘yimodaron, Qizilmiya ildizi, Itjumurt po‘stlog‘i.",
     "features": ["Moddalar almashinuvini yaxshilaydi", "Ichni tozalaydi, yurgizadi", "Shamollashlarni bartaraf qiladi", "Ishtahani mo‘tadillashtiradi", "Ortiqcha yog‘ni eritib, sog‘lom ozishga sabab bo‘ladi. Bir oyda o‘rtacha 2,5–3 kg ga ozish mumkin"],
     "usage": "Kuniga 3 mahal ovqatdan yarim soat avval 1 choy qoshiq yig‘mani idishga solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
   },
   {
-    "id": 17, "name": "Tinchlantiruvchi choy", "category": "Choy-yig‘malar", "emoji": "🌙", "image": "img/tinchlantiruvchi.jpg",
+    "id": 17, "name": "Tinchlantiruvchi choy", "category": "Choy-yig‘malar", "emoji": "🌙", "image": "img/p17.jpg",
     "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Tog‘ yalpiz, Do‘lana, Zig‘ir urug‘i, Ukrop urug‘i, Tirnoqgul, Na’matak, Bo‘yimodaron, Limono‘t, Qashqarbeda, Arslonquyruq, Kiyiko‘t, Sporish.",
     "features": ["Asabni tinchlantiradi, uyquni yaxshilaydi", "Qon bosimini me’yorga keltiradi", "Qonni suyultiradi", "Yurakni baquvvat qiladi", "Ishtahani ochadi, immunitetni ko‘taradi"],
     "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 15 daqiqa dam yedirib, suzib olib, iliq holda ichiladi."
   },
   {
-    "id": 18, "name": "Jigar va o‘t-tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/jigar-ot-tosh.jpg",
+    "id": 18, "name": "Jigar va o‘t-tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/p18.jpg",
     "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
   },
   {
-    "id": 19, "name": "Qabziyat davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/qabziyat.jpg",
+    "id": 19, "name": "Qabziyat davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/p19.jpg",
     "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
   },
   {
@@ -160,5 +160,152 @@
     "composition": "Qo‘chqor dumbasi, Sarimsoq.",
     "features": ["Prostata bezi va siydik yo‘llaridagi shamollashni davolaydi"],
     "usage": "Har kuni kech yotish oldidan malhamni orqa yo‘ldan boshlab, ikki oyoq orasi, moyaklar, zakar va kindikka qadar yaxshilab surtib, yumshoq mato qo‘yib, ichki kiyimni kiyib yotiladi."
+  },
+  {
+    "id": 24, "name": "Rastoropsha", "category": "Giyohlar", "emoji": "🌸", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Alaqo‘tikan o‘simligi. An’anaviy ravishda jigar faoliyatini qo‘llab-quvvatlash uchun ishlatiladi.",
+    "warning": "Murakkabguldoshlarga (moychechak, bo‘yimodaron) allergiyasi borlar ehtiyot bo‘lsin."
+  },
+  {
+    "id": 25, "name": "Zanjabil", "category": "Giyohlar", "emoji": "🫚", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Ziravor; choy va taomlarga qo‘shiladi. Badanni isitadi, an’anaviy ravishda shamollash va ko‘ngil aynishida ishlatiladi.",
+    "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 26, "name": "Oltin tomir", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Rhodiola rosea ildizi. An’anaviy ravishda charchoq va holsizlikda tetiklashtiruvchi vosita sifatida ishlatiladi.",
+    "warning": "Yuqori qon bosimi, uyqusizlik va kuchli asabiylikda ichilmaydi. Kechqurun ichish tavsiya etilmaydi."
+  },
+  {
+    "id": 27, "name": "Na’matak", "category": "Giyohlar", "emoji": "🌹", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "C vitaminiga boy meva. Damlama va choy sifatida ichiladi.",
+    "warning": "Oshqozon yarasi va kislotaligi yuqori bo‘lganlar ehtiyot bo‘lsin."
+  },
+  {
+    "id": 28, "name": "Steviya", "category": "Giyohlar", "emoji": "🍃", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Barglari shirin o‘simlik. Choy va ichimliklarda shakar o‘rniga ishlatiladi.",
+    "warning": "Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
+  },
+  {
+    "id": 29, "name": "Kardamon (hil)", "category": "Giyohlar", "emoji": "🫛", "image": "img/p29.jpg",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Xushbo‘y ziravor. Choy, qahva va taomlarga qo‘shiladi."
+  },
+  {
+    "id": 30, "name": "Qistul hindiy", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Sharq tabobatida qadimdan ishlatib kelinadigan ildiz.",
+    "warning": "Homilador va emizikli ayollarga mumkin emas. Ishlatishdan oldin mutaxassis bilan maslahatlashing."
+  },
+  {
+    "id": 31, "name": "Dolchin (kassiya)", "category": "Giyohlar", "emoji": "🪵", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Xushbo‘y ziravor. Choy, shirinlik va taomlarga qo‘shiladi.",
+    "warning": "Kassiya dolchinini ko‘p miqdorda uzoq vaqt iste’mol qilmang: tarkibidagi kumarin jigarga zarar qilishi mumkin."
+  },
+  {
+    "id": 32, "name": "Kurkuma", "category": "Giyohlar", "emoji": "🟡", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Sariq rangli ziravor. Taom, choy va sutga qo‘shiladi.",
+    "warning": "O‘t-tosh kasalligida va qon suyultiruvchi dori ichayotganda shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 33, "name": "Hilba (shambala)", "category": "Giyohlar", "emoji": "🌱", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Shambala urug‘i. Ziravor va damlama sifatida ishlatiladi.",
+    "warning": "Homiladorlikda mumkin emas. Qand tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
+  },
+  {
+    "id": 34, "name": "Qizilmiya", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Shirin ta’mli ildiz. An’anaviy ravishda yo‘talda damlama qilib ichiladi.",
+    "warning": "Qon bosimini oshirishi mumkin. Gipertoniya, yurak va buyrak kasalliklarida, homiladorlikda mumkin emas. Uzoq vaqt ichilmaydi."
+  },
+  {
+    "id": 35, "name": "Sano", "category": "Giyohlar", "emoji": "🍂", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Surgi ta’siriga ega o‘simlik. Qabziyatda qisqa muddat ishlatiladi.",
+    "warning": "Bir haftadan ortiq ichilmaydi. Homiladorlikda, 12 yoshgacha bolalarga, ichak yallig‘lanishi va ichak tutilishida mumkin emas."
+  },
+  {
+    "id": 36, "name": "Arpabodiyon", "category": "Giyohlar", "emoji": "🌾", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Xushbo‘y urug‘. Choy qilib ichiladi, an’anaviy ravishda qorin dam bo‘lganda ishlatiladi.",
+    "warning": "Homiladorlikda shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 37, "name": "Kundur", "category": "Giyohlar", "emoji": "🟤", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Boswellia daraxtining xushbo‘y smolasi. Sharq tabobatida qadimdan ishlatiladi.",
+    "warning": "Homiladorlikda mumkin emas."
+  },
+  {
+    "id": 38, "name": "Kiyiko‘t", "category": "Giyohlar", "emoji": "🌿", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Tog‘da o‘sadigan xushbo‘y giyoh. Choy qilib damlab ichiladi, taomga ham qo‘shiladi.",
+    "warning": "Homiladorlikda va qon bosimi past bo‘lganda shifokor bilan maslahatlashing."
+  },
+  {
+    "id": 39, "name": "Karkade", "category": "Giyohlar", "emoji": "🌺", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Gibiskus gulidan tayyorlanadigan nordon qizil choy. Issiq va sovuq holda ichiladi.",
+    "warning": "Qon bosimini tushirishi mumkin. Homiladorlikda va oshqozon yarasida ichish tavsiya etilmaydi."
+  },
+  {
+    "id": 40, "name": "Olma sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍎", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Olmadan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
+    "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
+  },
+  {
+    "id": 41, "name": "Uzum sirkasi", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Uzumdan tayyorlangan sirka. Salat va taomlarga qo‘shiladi.",
+    "warning": "Suyultirmasdan ichmang. Oshqozon yarasi va gastritda mumkin emas."
+  },
+  {
+    "id": 42, "name": "Uzum shinni", "category": "Yog‘, sirka va shinni", "emoji": "🍇", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Uzum sharbatini quyultirib tayyorlangan tabiiy shirinlik.",
+    "warning": "Tarkibida qand ko‘p. Qandli diabetda tavsiya etilmaydi."
+  },
+  {
+    "id": 43, "name": "Zig‘ir yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫗", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Omega-3 yog‘ kislotalariga boy yog‘. Salat va tayyor taomga qo‘shiladi. Qizdirilmaydi, sovuq va qorong‘i joyda saqlanadi.",
+    "warning": "Qon suyultiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
+  },
+  {
+    "id": 44, "name": "Sedana yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "⚫", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Qora sedana urug‘idan olingan yog‘. Sharq tabobatida qadimdan ishlatiladi.",
+    "warning": "Homiladorlikda mumkin emas. Qand yoki qon bosimini tushiruvchi dori ichayotganlar shifokor bilan maslahatlashsin."
+  },
+  {
+    "id": 45, "name": "Rastoropsha yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🌸", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Rastoropsha urug‘idan olingan yog‘. An’anaviy ravishda jigarni qo‘llab-quvvatlash uchun ishlatiladi.",
+    "warning": "Murakkabguldoshlarga allergiyasi borlar ehtiyot bo‘lsin."
+  },
+  {
+    "id": 46, "name": "Kunjut yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🫙", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Kunjut urug‘idan olingan yog‘. Salat va taomlarga qo‘shiladi.",
+    "warning": "Kunjutga allergiyasi borlarga mumkin emas."
+  },
+  {
+    "id": 47, "name": "Oshqovoq urug‘i yog‘i", "category": "Yog‘, sirka va shinni", "emoji": "🎃", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Oshqovoq urug‘idan olingan yog‘. Salat va tayyor taomlarga qo‘shiladi."
+  },
+  {
+    "id": 48, "name": "Zaytun yog‘i (Pomace)", "category": "Yog‘, sirka va shinni", "emoji": "🫒", "image": "",
+    "variants": [{"name": "1 dona", "price": null}],
+    "about": "Zaytun turpidan olinadigan tozalangan yog‘. Taom pishirish va qovurishga mos. Bu “Extra Virgin” turi emas."
   }
 ]
