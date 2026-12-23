@@ -79,15 +79,15 @@
   },
   {
     "id": 18, "name": "Jigar va o‘t-tosh davosi choyi", "category": "Choy-yig‘malar", "emoji": "🍃", "image": "img/p18.jpg",
-    "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}]
   },
   {
     "id": 19, "name": "Qabziyat davosi choyi", "category": "Choy-yig‘malar", "emoji": "🌱", "image": "img/p19.jpg",
-    "variants": [{"name": "Kichik idish", "price": null}, {"name": "Katta idish", "price": null}]
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}]
   },
   {
     "id": 20, "name": "O‘pka-bronx davosi choyi", "category": "Choy-yig‘malar", "emoji": "🫁", "image": "",
-    "variants": [{"name": "1 dona", "price": null}],
+    "variants": [{"name": "Kichik idish", "price": 40000}, {"name": "Katta idish", "price": 70000}],
     "composition": "Kiyiko‘t, Tog‘ rayhon, Qizilmiya, Mavrak, Tog‘ yalpiz, Moychechak, Arpabodiyon, Tol po‘stlog‘i, Dalachoy, Qora andiz, Eman po‘stlog‘i, Tirnoqgul.",
     "features": ["Quruq va nam yo‘talni bartaraf qiladi", "Balg‘amni yaxshi ko‘chiradi", "O‘pka to‘qimalari va bronxlar faoliyatini yaxshilaydi", "Qonni suyultiradi, ichki shamollashlarni davolaydi", "Kerakli vitamin va mikroelementlar bilan boyitadi"],
     "usage": "Har kuni ertalab nahorga va kech yotish oldidan 1 choy qoshiq yig‘mani choynakka solib, 200 gramm qaynoq suv quyib, 20 daqiqa dam yedirib, suzib olib, iliq holda 1 choy qoshiq asal qo‘shib ichiladi."
